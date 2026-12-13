@@ -79,7 +79,8 @@ class HarnessTests(unittest.TestCase):
     def test_geometry_requires_algorithm_convergence(self):
         self.rejected('OPTIMIZATION_NOT_CONVERGED',core.pw_metrics,VALID,calculation='vc-relax')
         core.pw_metrics(VALID+'Wentzcovitch Damped Cell Dynamics Minimization:\n convergence achieved, Efinal= -2\n',calculation='vc-relax')
-        core.pw_metrics(VALID+'End of BFGS Geometry Optimization',calculation='relax')
+        self.rejected('OPTIMIZATION_NOT_CONVERGED', core.pw_metrics,
+                      VALID+'End of BFGS Geometry Optimization', calculation='relax')
 
     def test_upstream_extract_scalar_and_table_formats(self):
         from qe_validation.upstream import extract_metrics

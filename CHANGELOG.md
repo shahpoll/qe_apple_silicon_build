@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0-rc.2] - Unreleased
+
+### Installation
+
+- Check the native compiler, MPI wrappers, OpenBLAS and FFTW3. Run a two-rank probe with `doctor --deep`.
+- Fetch pinned sources into a verified reusable cache before configuration. Retry interrupted transfers, omit unused Wannier90 examples where supported and build offline.
+- Default to the core profile. Show the selected suite, verify managed executables and report activation separately from compilation. Workstation builds remain inactive.
+- Generate installer and archive URLs from the same tag. Repeatable packaging and verified reinstallation support recovery from interrupted setup.
+- Keep manager and QE releases separate. Restore the previous selection and history on receipt write errors, and reject stale or externally dependent caches.
+- Check required manager files and command dispatch before activation. Keep the public manager command outside QE releases.
+- Bind the full program inventory to the build report. Compare qualification-time libraries and platform with the release before switching.
+- Use short, run-relative paths for the validation inputs and pseudopotentials, including when the installation path contains an apostrophe.
+
+### Numerical checks
+
+- Use the [v2 silicon inputs](profiles/silicon-workflow.json), full-precision XML gaps and explicit checks for incomplete bands, projections, phonons and force constants.
+- Require matching executables and ranks for manual and PWTK pairs. Compare every XML level and check absolute integrated DOS and projected weight.
+- Require explicit ionic convergence for BFGS relaxations and reject runs that exhaust the step limit.
+- Apply validation revision 3 before reporting success. Separate historical completion from current validation. Check the retained source, ownership, launcher logs, linkage inventory and workflow outputs.
+- Block the affected methane single-axis response and its dependent spectrum. See [validation results](docs/VALIDATION.md) before using advanced modules.
+
+### Portability
+
+- Allow opt-in hosted macOS smoke tests with a pull request label or manual dispatch. Keep prepared-device runs manual. [Independent installation results](docs/COMPATIBILITY.md) are still pending.
+
 ## [2.0.0-rc.1] - 2026-10-30
 
 This preview replaces the former Homebrew distribution path with a curl-installed manager using existing native tools. The core profile is the recommended starting point; comprehensive scientific qualification remains incomplete.

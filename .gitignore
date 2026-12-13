@@ -5,6 +5,8 @@ artifacts/q-e-*
 logs/
 
 # Scratch / temp files
+.DS_Store
+CRASH
 input_tmp.in
 qe_macm4_attempt_bundle*.zip
 pwtk-*

@@ -4,8 +4,9 @@
 
 | Guide | Use it for |
 |---|---|
-| [Project overview](../README.md) | What the project does and the three-step quick start |
-| [Installation](INSTALL.md) | Existing tools, curl setup, paths, checksums, and updates |
+| [Project overview](../README.md) | Three-step source setup and scope |
+| [Installation](INSTALL.md) | Prerequisites, local packages, verified cache and updates |
+| [Mac compatibility](COMPATIBILITY.md) | Tested hosts and an independent installation protocol |
 | [Example workflows](Workflow_Basics.md) | Fresh silicon data and manual/PWTK comparison |
 | [Validation status](VALIDATION.md) | Tested scope, dated evidence, and known failures |
 | [Troubleshooting](Troubleshooting.md) | Typed failures and practical next steps |

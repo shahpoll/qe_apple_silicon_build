@@ -11,6 +11,9 @@ import xml.etree.ElementTree as ET
 from .core import *
 from .inputs import write_inputs
 from .linkage import inspect_binary
+from .analysis import ENGINE_STAGES, verify_pwtk_executable
+from .bands import band_metrics, silicon_contract
+from .silicon import dos_checks, force_constant_checks, matdyn_checks, pdos_checks, phonon_checks
 
 
 def seed_spec() -> tuple[str, dict]:
@@ -19,7 +22,7 @@ def seed_spec() -> tuple[str, dict]:
     for name,digest in spec['hashes'].items():
         if sha256(base/name)!=digest:
             raise ValidationError('FIXTURE_IDENTITY',f'Upstream fixture changed: {name}','ERROR')
-    text=(ROOT/spec['input']).read_text().replace('&control',f"&control\n pseudo_dir='{base}', outdir='./tmp', prefix='seed',")
+    text=(ROOT/spec['input']).read_text().replace('&control',f"&control\n pseudo_dir='{SEED_PP}', outdir='./tmp', prefix='seed',")
     return text,spec
 
 
@@ -46,11 +49,30 @@ def cube_electrons(path: Path) -> float:
     return math.fsum(values)*volume
 
 
+def pwtk_script(suite, name, exe, launcher, ranks, input_path, cid):
+    loader, runner = {'pw.x': ('pwi::load_fromPWI', 'runPW'),
+                      'bands.x': ('bi::load_fromBI', 'runBANDS'),
+                      'dos.x': ('di::load_fromDI', 'runDOS'),
+                      'projwfc.x': ('pri::load_fromPRI', 'runPROJWFC')}[name]
+
+    def quote(value):
+        return '"' + re.sub(r'([\\$"\[\]])', r'\\\1', str(value)) + '"'
+
+    # PWTK 3.2 can prefer an existing per-program setting over bin_dir.
+    # Check its actual lookup before any QE process is launched.
+    return (f'::pwtk::bin_dir {quote(suite)}\n'
+            f'::pwtk::prefix {quote(launcher)} -np {ranks} --bind-to none\n'
+            f'::pwtk::{loader} {quote(input_path)}\n'
+            f'set qe_expected {quote(exe)}\n'
+            f'set qe_selected [::pwtk::findExecutable {quote(name)}]\n'
+            'if {[llength $qe_selected] != 1 || [lindex $qe_selected 0] ne $qe_expected} {\n'
+            '    error "BINARY_MISMATCH: PWTK selected $qe_selected, expected $qe_expected"\n'
+            '}\n'
+            f'::pwtk::{runner} {cid}\n')
+
+
 def core_workflow(campaign: Campaign, suite: Path, ranks: int, timeout: float, *, prefix: str = 'silicon', engine: str = 'manual', pwtk: Path | None = None, tclsh: str | None = None) -> dict:
-    contract=json.loads((ROOT/'profiles/silicon-workflow.json').read_text())
-    for rel,digest in contract['files'].items():
-        if sha256(ROOT/rel)!=digest:
-            raise ValidationError('FIXTURE_IDENTITY','Canonical workflow changed without a new case contract: '+rel,'ERROR')
+    contract = silicon_contract()
     work=campaign.root/'work'/prefix;work.mkdir()
     inp=campaign.root/'inputs';inp.mkdir(exist_ok=True)
     inputs=write_inputs(inp)
@@ -66,6 +88,8 @@ def core_workflow(campaign: Campaign, suite: Path, ranks: int, timeout: float, *
         try:
             if not failed and cid in ('pw_bands','pw_nscf'):
                 parents=saved_parent(work,'silicon')
+            if not failed and cid == 'bands_post':
+                parents = saved_parent(work, 'silicon', 'bands')
             if not failed and cid in ('dos','projwfc','pp_charge'):
                 parents=saved_parent(work,'silicon','nscf')
                 doc=ET.parse(next(iter(parents)))
@@ -81,35 +105,37 @@ def core_workflow(campaign: Campaign, suite: Path, ranks: int, timeout: float, *
             else:
                 completion(log)
                 expected_ranks=ranks if cid in ('ph_gamma','ph_grid') else 1
-                if cid in ('bands_post','dos','projwfc','ph_gamma','ph_grid') and observed_ranks(log)!=expected_ranks:
-                    raise ValidationError('MPI_RANK_MISMATCH','Postprocessor used wrong ranks')
-            if cid=='bands_post':
-                grid,bands=read_bands(work/'silicon.bands.dat.gnu')
-                metrics.update(bands=len(bands),kpoints=len(grid))
-            if cid=='dos':
-                rows=read_table(work/'silicon.dos')
-                if any(b[0]<=a[0] for a,b in zip(rows,rows[1:])):raise ValidationError('GRID_MISMATCH','DOS energy grid not increasing')
-                fermi=last_number((work/'silicon.dos').read_text(),rf'EFermi\s*=\s*({NUMBER})','DOS EFermi')
-                metrics.update(dos_rows=len(rows),dos_fermi_ev=fermi)
-                assertions.append(scalar_assertion('dos_fermi',fermi,6.2130,0.005,units='eV'))
-            if cid=='projwfc':
-                rows=read_table(work/'silicon.pdos_tot')
-                metrics['pdos_rows']=len(rows)
-            if cid=='pp_charge':
-                metrics['integrated_charge_electrons']=cube_electrons(work/'silicon_rho.cube')
-                assertions.append(scalar_assertion('integrated_charge_electrons',metrics['integrated_charge_electrons'],8,0.005,units='electrons/cell'))
-            if cid.startswith('ph_'):
-                frequencies=[finite(x) for x in re.findall(r'freq\s*\(\s*\d+\)\s*=.*?=\s*('+NUMBER+r')\s*\[cm-1\]',log)]
-                if not frequencies:raise ValidationError('METRIC_MISSING','Phonon frequencies missing','ERROR')
-                metrics['frequencies_cm1']=frequencies
-                metrics['coverage']='finite requested mode output; upstream reference family supplies numerical regression'
-            if cid=='q2r_ifc' and not (work/'silicon.fc').is_file():raise ValidationError('ARTIFACT_MISSING','Force constants absent','ERROR')
-            if cid=='matdyn_gamma':
-                file=work/'silicon.freq'
-                if not file.is_file():raise ValidationError('ARTIFACT_MISSING','matdyn frequencies absent','ERROR')
-                vals=[finite(x) for x in re.findall(NUMBER,file.read_text())]
-                if not vals:raise ValidationError('ARTIFACT_SHAPE','Empty matdyn frequencies','ERROR')
-                metrics['frequency_artifact_sha256']=sha256(file)
+                if observed_ranks(log) != expected_ranks:
+                    raise ValidationError('MPI_RANK_MISMATCH', 'Postprocessor used wrong ranks')
+                metrics['observed_ranks'] = expected_ranks
+            if cid == 'bands_post':
+                # Retain this XML before NSCF rewrites silicon.save.
+                xml = work / 'tmp/silicon.save/data-file-schema.xml'
+                metrics.update(band_metrics(xml, work / 'silicon.bands.dat.gnu'))
+                shutil.copy2(xml, work / 'silicon.bands.xml')
+                assertions = [
+                    scalar_assertion('path_gap', metrics['path_gap_ev'], .5720, .001, units='eV'),
+                    scalar_assertion('direct_path_gap', metrics['direct_path_gap_ev'], 2.5625, .001, units='eV'),
+                ]
+            elif cid == 'pp_charge':
+                metrics['integrated_charge_electrons'] = cube_electrons(work / 'silicon_rho.cube')
+                assertions.append(scalar_assertion('integrated_charge_electrons',
+                                  metrics['integrated_charge_electrons'], 8, .005, units='electrons/cell'))
+            elif not calc:
+                if cid == 'dos':
+                    checks = dos_checks(work / 'silicon.dos')
+                elif cid == 'projwfc':
+                    checks = pdos_checks(work)
+                elif cid in ('ph_gamma', 'ph_grid'):
+                    checks = phonon_checks(log)
+                elif cid == 'q2r_ifc':
+                    checks = force_constant_checks(work / 'silicon.fc')
+                elif cid == 'matdyn_gamma':
+                    checks = matdyn_checks(work / 'silicon.freq')
+                else:
+                    raise ValidationError('CASE_INVENTORY', f'No validation contract for {cid}', 'ERROR')
+                metrics.update(checks['metrics'])
+                assertions.extend(checks['assertions'])
             return {'metrics':metrics,'assertions':assertions}
         try:
             exe=executable(suite,name)
@@ -120,18 +146,18 @@ def core_workflow(campaign: Campaign, suite: Path, ranks: int, timeout: float, *
             # overflow flag; the isolated no-arithmetic probe documents it.
             command=mpi_command(exe,['-in','{input}'],1 if serial else ranks)
             validator=validate
-            if engine=='pwtk' and cid in ('pw_scf','pw_bands','bands_post','pw_nscf','dos','projwfc'):
+            if engine=='pwtk' and cid in ENGINE_STAGES:
                 if not pwtk or not pwtk.is_file() or not tclsh:
                     raise ValidationError('PWTK_MISSING','Select --pwtk and --tclsh','BLOCKED')
                 # Generate both engines from the exact same canonical QE input.
-                loader,runner={'pw.x':('pwi::load_fromPWI','runPW'),'bands.x':('bi::load_fromBI','runBANDS'),'dos.x':('di::load_fromDI','runDOS'),'projwfc.x':('pri::load_fromPRI','runPROJWFC')}[name]
-                quote=lambda s:'"'+str(s).replace('\\','\\\\').replace('"','\\"').replace('$','\\$').replace('[','\\[').replace(']','\\]')+'"'
-                input_path=campaign.root/'cases'/cid/'attempt-001/input.in'
+                input_path=os.path.relpath(campaign.root/'cases'/cid/'attempt-001/input.in',work)
                 launcher=command[0]
                 script=work/(cid+'.pwtk')
-                script.write_text(f'::pwtk::bin_dir {quote(suite)}\n::pwtk::prefix {quote(launcher)} -np {1 if serial else ranks} --bind-to none\n::pwtk::{loader} {quote(input_path)}\n::pwtk::{runner} {cid}\n')
+                script.write_text(pwtk_script(suite, name, exe, launcher, 1 if serial else ranks,
+                                              input_path, cid))
                 command=[str(tclsh),str(pwtk),str(script)]
-                def pwtk_validate(log,work,validate=validate,cid=cid):
+                def pwtk_validate(log,work,validate=validate,cid=cid,exe=exe):
+                    verify_pwtk_executable(log, str(exe), cid)
                     raw=work/(cid+'.out')
                     if not raw.is_file():raise ValidationError('ARTIFACT_MISSING','PWTK did not produce the declared QE output','ERROR')
                     if re.search(r'IEEE_INVALID_FLAG|IEEE_DIVIDE_BY_ZERO|IEEE_OVERFLOW_FLAG',log):
@@ -149,10 +175,12 @@ def core_workflow(campaign: Campaign, suite: Path, ranks: int, timeout: float, *
             if file.is_file() and file.name.startswith('silicon.') and file.suffix not in ('.xml',):
                 shutil.copy2(file,data/file.name)
         shutil.copy2(work/'silicon_rho.cube',data/'silicon_rho.cube')
+        shutil.copy2(work/'silicon.bands.xml',data/'silicon.bands.xml')
         logs=campaign.root/'logs';logs.mkdir()
         band_log=work/'bands_post.out' if engine=='pwtk' else campaign.root/'cases/bands_post/attempt-001/stdout.log'
         shutil.copy2(band_log,logs/'si_bands_post.txt')
-        write_json(campaign.root/'dataset.json',{'schema':1,'state':'PASS','engine':engine,'artifacts':tree_manifest(data),'settings':{'scf_mesh':[8,8,8],'nscf_mesh':[12,12,12],'nbnd':36,'ecutwfc_ry':30,'ecutrho_ry':240,'dos_degauss_ry':0.001470,'pdos_degauss_ry':0.02,'pseudopotential_sha256':sha256(ROOT/'cases/common/pp/Si.pbe-n-rrkjus_psl.1.0.0.UPF')},'case_evidence':{k:v['evidence'] for k,v in history.items()},'sampling':'high-symmetry-path bands; uniform NSCF DOS/PDOS'})
+        run_id = json.loads((campaign.root / 'ownership.json').read_text())['id']
+        write_json(campaign.root/'dataset.json',{'schema':2,'run_id':run_id,'state':'PASS','engine':engine,'artifacts':tree_manifest(data),'settings':{'fixture':contract['id'],'bands_solver':contract['bands_solver'],'scf_mesh':[8,8,8],'nscf_mesh':[12,12,12],'nbnd':36,'ecutwfc_ry':30,'ecutrho_ry':240,'dos_degauss_ry':0.001470,'pdos_degauss_ry':0.02,'pseudopotential_sha256':sha256(ROOT/'cases/common/pp/Si.pbe-n-rrkjus_psl.1.0.0.UPF')},'case_evidence':{k:v['evidence'] for k,v in history.items()},'sampling':'high-symmetry-path bands; uniform NSCF DOS/PDOS'})
     return history
 
 
@@ -172,7 +200,7 @@ def campaign(args) -> int:
         def linkage(log,work):
             manifest={name:inspect_binary(executable(suite,name)) for name in required}
             write_json(work/'suite-manifest.json',manifest)
-            return {'metrics':{'executables_inspected':len(manifest),'scope':'dependency resolution; calculation cases perform actual loader/numerical tests'}}
+            return {'metrics':{'executables_inspected':len(manifest),'suite_manifest_sha256':sha256(work/'suite-manifest.json'),'scope':'dependency resolution; calculation cases perform actual loader/numerical tests'}}
         c.case('linkage',None,validator=linkage)
         text,spec=seed_spec()
         c.case('upstream_seed',mpi_command(executable(suite,'pw.x'),['-in','{input}'],pipeline),text=text,validator=seed_validator(spec,pipeline),timeout=args.timeout,metadata={'reference':spec})
@@ -182,7 +210,7 @@ def campaign(args) -> int:
         inp=ROOT/smoke['input']
         if sha256(inp)!=smoke['input_sha256'] or sha256(pp)!=smoke['pseudopotential_sha256']:
             raise ValidationError('FIXTURE_IDENTITY','Silicon reproducibility input/UPF changed','ERROR')
-        text=inp.read_text().replace("pseudo_dir='../cases/common/pp'",f"pseudo_dir='{pp.parent}'")
+        text=inp.read_text()
         cases=[]
         for cid,r in [(f'scf_rank_{r}',r) for r in ranks]+[(f'scf_repeat_{i}',pipeline) for i in range(args.repeat_count)]:
             def validate(log,work,r=r):

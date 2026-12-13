@@ -4,9 +4,8 @@ authors:
   - family-names: "Shah"
     given-names: "Pollob"
 repository-code: "https://github.com/shahpoll/qe_apple_silicon_build"
-version: "2.0.0-rc.1"
-date-released: "2026-10-30"
-abstract: "Build, validate, and run Quantum ESPRESSO 7.5 on Apple Silicon (macOS 26). Uses checksum-pinned curl installation, existing native tools, and evidence-bound silicon workflows; tested capabilities are documented separately."
+version: "2.0.0-rc.2"
+abstract: "Build, validate, and run Quantum ESPRESSO 7.5 on Apple Silicon (macOS 26). Uses checksum-pinned curl installation, existing native tools, and evidence-bound silicon workflows. Tested capabilities are documented separately."
 keywords:
   - Quantum ESPRESSO
   - Apple Silicon

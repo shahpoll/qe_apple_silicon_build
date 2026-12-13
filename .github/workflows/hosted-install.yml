@@ -1,0 +1,68 @@
+name: Apple Silicon clean build and two-rank smoke
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: hosted-install-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  clean-install:
+    # A maintainer must opt in on each reviewed revision. Never use a
+    # pull_request_target checkout or run this job on self-hosted hardware.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.label.name == 'test-mac-install' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    name: Native ${{ matrix.os }} / clean build and smoke
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    env:
+      QE_CI_TOKEN: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Prepare native dependencies on this disposable runner only
+        shell: bash
+        env:
+          HOMEBREW_NO_ANALYTICS: '1'
+          HOMEBREW_NO_INSTALL_CLEANUP: '1'
+        run: |
+          set -euo pipefail
+          exec > >(tee "$RUNNER_TEMP/qe-deps-$QE_CI_TOKEN.log") 2>&1
+          test "$(uname -m)" = arm64
+          echo "QE_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
+          brew install gcc open-mpi openblas fftw cmake
+          brew list --versions gcc open-mpi openblas fftw cmake
+          for formula in gcc open-mpi cmake; do
+            echo "$(brew --prefix "$formula")/bin" >> "$GITHUB_PATH"
+          done
+          echo "QE_BLAS_LIBRARY=$(brew --prefix openblas)/lib/libopenblas.dylib" >> "$GITHUB_ENV"
+          echo "QE_FFTW_ROOT=$(brew --prefix fftw)" >> "$GITHUB_ENV"
+      - name: Install the packaged manager, build QE offline and smoke-test two ranks
+        shell: bash
+        run: bash .github/workflows/apple-install.sh hosted
+      - name: Retain evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-${{ matrix.os }}-${{ env.QE_CI_TOKEN }}
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/qe-deps-${{ env.QE_CI_TOKEN }}.log
+            ${{ runner.temp }}/qe-${{ env.QE_CI_TOKEN }}/evidence/
+            !${{ runner.temp }}/qe-${{ env.QE_CI_TOKEN }}/evidence/build/work/**
+            ${{ runner.temp }}/qe-${{ env.QE_CI_TOKEN }}/manager/attempts/*/*.json
+            ${{ runner.temp }}/qe-${{ env.QE_CI_TOKEN }}/manager/attempts/*/*.log
+            ${{ runner.temp }}/qe-${{ env.QE_CI_TOKEN }}/suite/releases/*/release.json
