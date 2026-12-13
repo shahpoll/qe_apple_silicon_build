@@ -1,9 +1,9 @@
 """QE 7.5 example inputs; materialized only inside owned run directories."""
 import pathlib
 import re
-from .core import ROOT
+from .core import ROOT, SILICON_PP
 INPUTS_DIR = ROOT / "inputs"
-PP_DIR = ROOT / "cases/common/pp"
+PP_DIR = SILICON_PP
 
 def replace_pseudo_dir(content: str) -> str:
     return re.sub(r"pseudo_dir\s*=\s*'[^']*'", f"pseudo_dir='{PP_DIR}'", content)

@@ -1,91 +1,66 @@
 # Quantum ESPRESSO on Apple Silicon
 
-[![Checks](https://github.com/shahpoll/qe_apple_silicon_build/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/shahpoll/qe_apple_silicon_build/actions/workflows/checks.yml)
-[![QE 7.5](https://img.shields.io/badge/Quantum_ESPRESSO-7.5-blue)](https://www.quantum-espresso.org/)
-[![MIT](https://img.shields.io/badge/installer-MIT-green)](LICENSE)
+Build **Quantum ESPRESSO 7.5** from verified sources on an Apple Silicon Mac. Run a silicon calculation, check the results against reference values and keep a record of the exact software and inputs used.
 
-Build **Quantum ESPRESSO 7.5** on a Mac with Apple Silicon, check the installation with real calculations, and keep a clear record of what passed and what failed.
+[Installation](docs/INSTALL.md) · [Mac compatibility](docs/COMPATIBILITY.md) · [Silicon workflow](docs/Workflow_Basics.md) · [Validation](docs/VALIDATION.md) · [Troubleshooting](docs/Troubleshooting.md)
 
-Quantum ESPRESSO is a collection of scientific programs for electronic-structure calculations. This project provides the installation manager and reproducible example workflows around it. It downloads verified source archives and compiles QE locally using your existing tools.
+> **v2.0.0-rc.2 is an unpublished preview.** The core workflow passed on one M4 running macOS 26.3. Other Macs still need independent testing. The [published RC1 installer](https://github.com/shahpoll/qe_apple_silicon_build/releases/tag/v2.0.0-rc.1) follows the [RC1 instructions](https://github.com/shahpoll/qe_apple_silicon_build/blob/v2.0.0-rc.1/docs/INSTALL.md).
 
-**Preview release:** [v2.0.0-rc.1](https://github.com/shahpoll/qe_apple_silicon_build/releases/tag/v2.0.0-rc.1). The core workflow has been tested on an M4 running macOS 26.3. Advanced calculations have known failures and missing references; see [validation status](docs/VALIDATION.md).
+## Get started from this checkout
 
-[Installation guide](docs/INSTALL.md) · [Example workflows](docs/Workflow_Basics.md) · [Troubleshooting](docs/Troubleshooting.md) · [Command reference](docs/Command_Reference.md)
+Use a native arm64 terminal. Have Apple Command Line Tools, Python 3.12+, CMake 3.20+, Git, curl, GNU Fortran, Open MPI, OpenBLAS and double-precision FFTW3 with headers installed. Allow **at least 8 GiB free** for the build and additional space for results. Full qualification needs four MPI slots.
 
-## Before you start
+New Mac? Follow the [prerequisite setup](docs/INSTALL.md#prerequisites) first. If QE is already installed, [check the existing suite](docs/INSTALL.md#check-an-existing-suite) before rebuilding.
 
-You need a **native Apple Silicon macOS environment** and these tools already installed:
+### 1. Check the toolchain
 
-| Requirement | Purpose |
+Open Terminal in the extracted repository folder. The deep check compiles and runs a small two-rank calculation using the numerical libraries.
+
+```sh
+export PATH="$PWD/bin:$PATH"
+qe-apple-silicon-build doctor --deep
+```
+
+### 2. Download once, then build locally
+
+Run each step after the preceding one passes. An interrupted download can be retried with the first command. The second command uses the verified cache and selects the new release only after core qualification passes.
+
+```sh
+qe-apple-silicon-build install --fetch-only
+qe-apple-silicon-build install --offline --profile core --jobs 2 --activate
+```
+
+### 3. Confirm the selected suite
+
+Look for **ACTIVATED** in the final installation result. Clear old QE selectors in this terminal so the manager can find the new default release. Confirm the displayed path and the two-rank result.
+
+```sh
+unset QE_BIN_PATH QE_PW_BIN
+qe-apple-silicon-build smoke --ranks 2
+```
+
+Activation sets the manager's `~/.local/share/qe/current` link. Your shell may still find another `pw.x` on its PATH. Use `"$HOME/.local/share/qe/current/bin/pw.x"` for direct execution or set `--qe-bin` on manager commands. See the [command reference](docs/Command_Reference.md) for custom prefixes, updates and rollback.
+
+## What a passing result covers
+
+| Check | Evidence |
 |---|---|
-| Apple Command Line Tools | C compiler, SDK, and development utilities |
-| Python 3.12 or newer | Installer and validation commands |
-| curl, Git, and CMake | Download and build the source |
-| gfortran and a compatible MPI installation | Fortran compiler plus `mpicc`, `mpif90`, and `mpirun` |
-| An existing OpenBLAS library | BLAS/LAPACK numerical routines |
-| At least 8 GiB free for a clean build | Source, build files, and retained evidence |
+| Build | Pinned sources, compiled executables, native dependency inventory and an upstream calculation |
+| Core qualification | Silicon SCF, bands, uniform NSCF, DOS, projected DOS, charge density and phonons, plus actual 1/2/4-rank runs and three repeats |
+| Additional studies | Separate convergence, finite-difference and manual/PWTK comparisons for the documented fixtures |
 
-The installer **does not require or invoke Homebrew** and does not install compilers or upgrade shared libraries. Starting with a stock Mac? Read [prerequisites](docs/INSTALL.md#prerequisites) first. NumPy and Matplotlib are optional plotting tools; numerical checks use Python's standard library.
+The [validation record](docs/VALIDATION.md) describes coverage and open issues including the methane response test. Verify cutoffs, pseudopotentials and observables for your own system before using results in research.
 
-## Quick start
+## Find and verify a run
 
-### 1. Install the manager
-
-Download the preview installer, then run it:
+The default run folder is `~/.local/state/qe/runs/`. Each attempt has its own inputs, logs, numerical assertions and report. For custom storage, pass a **new directory outside this checkout** with `--out-dir`. Retain the run folder so the manager can check its evidence.
 
 ```sh
-curl --fail --location --proto '=https' --proto-redir '=https' \
-  https://github.com/shahpoll/qe_apple_silicon_build/releases/download/v2.0.0-rc.1/install.sh \
-  --output qe-install.sh
-bash qe-install.sh
-export PATH="$HOME/.local/bin:$PATH"
+qe-apple-silicon-build status /path/to/run
 ```
 
-This installs the small manager. **QE itself is built in the next step.** The installer obtains the versioned release manifest and verifies the manager archive's SHA256 before extraction. It saves its download and installation logs.
+A current passing run reports `contract_status` of `CURRENT` and `complete` of `true`. Older reports can show `recorded_complete` under their original rules. Rerun `check --profile core` against the intended suite before activating or rolling back with older evidence.
 
-### 2. Check your tools and build QE
+See [files and recovery](docs/INSTALL.md#files-and-recovery), the [documentation index](docs/README.md), [changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md).
 
-Replace the example below with the path to your **existing** OpenBLAS library:
-
-```sh
-export QE_BLAS_LIBRARY="/absolute/path/to/libopenblas.dylib"
-qe-apple-silicon-build doctor
-qe-apple-silicon-build install --profile core --jobs 2 --activate
-```
-
-`doctor` checks prerequisites without changing them. The build uses a new directory, records its dependencies, and runs the complete core qualification before selecting the new version. A failed check leaves the candidate inactive. Existing QE installations are preserved.
-
-### 3. Use the qualified installation
-
-```sh
-export QE_BIN_PATH="$HOME/.local/share/qe/current/bin"
-qe-apple-silicon-build smoke --qe-bin "$QE_BIN_PATH" --ranks 2
-```
-
-A successful smoke check reports `PASS` and the evidence directory. For a first complete example, follow the [silicon workflow guide](docs/Workflow_Basics.md). Run `qe-apple-silicon-build help` to see all commands.
-
-To keep the manager on your PATH in future terminals, add `export PATH="$HOME/.local/bin:$PATH"` to your shell configuration. Custom prefixes, offline installation, checksums, and updates are covered in the [installation guide](docs/INSTALL.md).
-
-## What is checked?
-
-The recommended **core profile** covers SCF, bands, uniform NSCF, DOS, projected DOS, charge density, and phonon processing. It also requires actual MPI runs with 1, 2, and 4 ranks and three repeated calculations. PW/PH use the requested pipeline ranks; postprocessors use one managed MPI rank in this tested profile.
-
-The October 15 device study recorded **21 core checks**, **62 convergence checks**, and **11 force/stress consistency checks** passing. The broader upstream catalog recorded **33 passed, 17 blocked, and one failed**. The methane Lanczos response produced NaN, so its dependent spectrum was blocked. These are dated results for specific inputs and one device, not a guarantee for every material or QE option. The CI badge checks the tooling; it does not certify physical accuracy.
-
-Read [validation status and known limits](docs/VALIDATION.md) before using an advanced module or starting production science.
-
-## Your results stay separate
-
-New runs default to `~/.local/state/qe/runs/`. Each has its own inputs, commands, logs, numerical assertions, and report. You can select a **new external directory** with `--out-dir`; an existing directory is refused. Failed attempts are retained, and MPI failures are never silently replaced with serial execution.
-
-```sh
-qe-apple-silicon-build status /path/to/your/run
-```
-
-Builds, convergence studies, and retained wavefunctions can use several additional GiB. See [files and recovery](docs/INSTALL.md#files-and-recovery) for what is stored and how updates work.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development checks and evidence requirements. The [changelog](CHANGELOG.md) describes the curl migration. Detailed audits and historical plans are available from the [documentation index](docs/README.md).
-
-The installer and project tooling use the [MIT license](LICENSE). Quantum ESPRESSO and bundled upstream reference material retain their own licenses; see the [reference fixture license](fixtures/upstream-qe75/pw_scf/UPSTREAM_LICENSE). This is a community project, independent of the Quantum ESPRESSO developers.
+This independent community project distributes its tooling under the [MIT license](LICENSE). Quantum ESPRESSO and its [reference fixtures](fixtures/upstream-qe75/pw_scf/UPSTREAM_LICENSE) retain their upstream licenses.

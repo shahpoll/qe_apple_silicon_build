@@ -29,6 +29,28 @@ FAMILIES={
  'QEHeat_h2o':['all_currents.in','all_currents_2pt.in'],
 }
 
+def stage_pseudo(name, wanted_md5, available, directory):
+    """Match a reference checksum or require one unambiguous file identity."""
+    if Path(name).name != name or name in ('', '.', '..'):
+        raise ValidationError('PSEUDOPOTENTIAL_IDENTITY', f'Invalid pseudopotential name: {name}', 'BLOCKED')
+    matches = {}
+    for path in set(available):
+        if wanted_md5 and hashlib.md5(path.read_bytes()).hexdigest() != wanted_md5:
+            continue
+        matches[sha256(path)] = path
+    if len(matches) != 1:
+        raise ValidationError('PSEUDOPOTENTIAL_IDENTITY',
+                              f'{name}: {len(matches)} distinct files match reference MD5 '
+                              f'{wanted_md5 or "unrecorded"}. Require one identity.', 'BLOCKED')
+    digest, source = next(iter(matches.items()))
+    target = directory / name
+    if not target.exists() and not target.is_symlink():
+        shutil.copy2(source, target)
+    if target.is_symlink() or sha256(target) != digest:
+        raise ValidationError('PSEUDOPOTENTIAL_IDENTITY', f'Conflicting staged file: {name}', 'BLOCKED')
+    return digest
+
+
 def species(text):
     found=[];active=False
     for line in text.splitlines():
@@ -74,12 +96,34 @@ def program_name(program: str,arg: str,input_name: str) -> str:
     if program=='ALL_CURRENTS' or program.startswith('QEHeat_'):return 'all_currents.x'
     raise ValidationError('UPSTREAM_PROGRAM_UNSUPPORTED',program,'BLOCKED')
 
+def _methane_block(entry):
+    """Refuse the QE 7.5 single-axis optical fixture before launching QE."""
+    if entry['family'] != 'tddfpt_CH4':
+        return None
+    # lr_alloc_init.f90 allocates d0psi(...,n_ipol=1). lr_lanczos.f90
+    # passes n_op=3 to lanczos_pseudohermitian.f90, which reads all three
+    # slices on even iterations. Finite output cannot rule this out.
+    if entry['input'] == 'CH4.tddfpt.in' or entry['executable'] == 'turbo_lanczos.x':
+        return ValidationError(
+            'QE75_CH4_SINGLE_AXIS',
+            'QE 7.5 CH4 ipol=1 has inconsistent polarization dimensions. '
+            'Lanczos was not launched. A separate XYZ diagnostic cannot qualify this fixture.',
+            'BLOCKED')
+    if entry['input'] == 'CH4.tddfpt_pp.in' or entry['executable'] == 'turbo_spectrum.x':
+        return ValidationError(
+            'PREREQUISITE_FAILED',
+            'The single-axis CH4 Lanczos calculation is unqualified. Spectrum was not launched.',
+            'BLOCKED')
+    return None
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--qe-bin',type=Path)
     p.add_argument('--source',type=Path,required=True,help='Authenticated QE 7.5 source directory')
     p.add_argument('--out-dir',type=Path)
-    p.add_argument('--families',default=','.join(FAMILIES))
+    p.add_argument('--families', default=','.join(FAMILIES),
+                   help='Comma-separated families. QE 7.5 CH4 single-axis Lanczos and its spectrum remain blocked.')
     p.add_argument('--pseudo-cache',type=Path,required=True)
     p.add_argument('--ranks',type=int,default=2)
     p.add_argument('--epw-pools',type=int,default=1,help='Explicit EPW pool layout; a different pool count is a distinct execution variant')
@@ -130,6 +174,17 @@ def main(argv=None):
                     shutil.copytree(test/family,work)
                     workspaces[family]=work
                 work=workspaces[family];inp=work/name;benchmark=work/entry['benchmark'] if entry['benchmark'] else None
+                refusal = _methane_block(entry)
+                if refusal is not None:
+                    def refuse(log, work, error=refusal):
+                        raise error
+
+                    result = c.case(cid, None, validator=refuse, cwd=work,
+                                    text=inp.read_text() if inp.is_file() else None,
+                                    metadata={'upstream': entry, 'blocked_before_launch': True,
+                                              'benchmark_sha256': sha256(benchmark) if benchmark.is_file() else None})
+                    history.setdefault(family, []).append(result['state'])
+                    continue
                 if prog=='PREPROCESS':
                     def prepared(log,work):
                         artifacts=tree_manifest(work/'save')
@@ -152,13 +207,10 @@ def main(argv=None):
                     for pp in species(text):
                         wanted=required_md5.get(pp)
                         available=file_index.get(pp,[])+md5_index.get(wanted,[])+([cache/pp] if (cache/pp).is_file() else [])
-                        chosen=next((x for x in available if not wanted or hashlib.md5(x.read_bytes()).hexdigest()==wanted),None)
-                        if chosen is None:raise ValidationError('PSEUDOPOTENTIAL_IDENTITY',f'Exact reference UPF unavailable: {pp}; wanted MD5 {wanted or "unrecorded"}','BLOCKED')
-                        if not (ppdir/pp).exists():shutil.copy2(chosen,ppdir/pp)
-                        hashes[pp]=sha256(ppdir/pp)
+                        hashes[pp]=stage_pseudo(pp,wanted,available,ppdir)
                     if species(text):
-                        if re.search(r'pseudo_dir\s*=',text,re.I):text=re.sub(r"pseudo_dir\s*=\s*(['\"]).*?\1",f"pseudo_dir='{ppdir}'",text,flags=re.I)
-                        else:text=re.sub(r'(&control\b)',rf"\g<1>\n pseudo_dir='{ppdir}',",text,flags=re.I)
+                        if re.search(r'pseudo_dir\s*=',text,re.I):text=re.sub(r"pseudo_dir\s*=\s*(['\"]).*?\1",f"pseudo_dir='./pseudopotentials'",text,flags=re.I)
+                        else:text=re.sub(r'(&control\b)',rf"\g<1>\n pseudo_dir='./pseudopotentials',",text,flags=re.I)
                     extractor=test/Path(user[prog]['extract_program']).name
                     expected=extract_metrics(extractor,entry['benchmark'],work)
                     declared=ast.literal_eval(user[prog]['tolerance'])
@@ -177,7 +229,7 @@ def main(argv=None):
                         if observed_ranks(log)!=ranks:raise ValidationError('MPI_RANK_MISMATCH','Upstream case actual ranks differ')
                         if entry['executable']=='pw.x':
                             calc=re.search(r"calculation\s*=\s*['\"]([^'\"]+)",text,re.I)
-                            calc=calc.group(1) if calc else 'scf'
+                            calc=calc.group(1).strip().lower() if calc else 'scf'
                             pw_metrics(log,calculation=calc,ranks=ranks)
                         artifact=c.root/'cases'/entry['case']/'attempt-001/stdout.log'
                         metric_input=work/('result.out.inp='+entry['input']+('.args='+entry['arg'] if entry['arg'] else ''))

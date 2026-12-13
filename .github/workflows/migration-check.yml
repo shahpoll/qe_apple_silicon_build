@@ -1,4 +1,4 @@
-name: QE curl build and numerical checks
+name: Prepared Apple Silicon Mac / core qualification
 on:
   workflow_dispatch:
 permissions:
@@ -9,40 +9,26 @@ concurrency:
 jobs:
   qualify:
     runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 150
     env:
-      QE_RUN_TOKEN: ${{ github.run_id }}-${{ github.run_attempt }}
+      QE_CI_TOKEN: ${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
-      - name: Harness regression assertions
-        run: python3 -B -m unittest discover -s tests -v
-      - name: Clean inactive build with existing tools
-        run: |
-          python3 scripts/install_qe.py --backend openblas \
-            --blas-library "$QE_BLAS_LIBRARY" --jobs 2 --profile core \
-            --install-prefix "$RUNNER_TEMP/qe-${{ env.QE_RUN_TOKEN }}" \
-            --out-dir "$RUNNER_TEMP/qe-build-${{ env.QE_RUN_TOKEN }}"
-      - name: Numerical qualification
-        run: |
-          SUITE=$(python3 -c 'import json,os; p=os.environ["RUNNER_TEMP"]+"/qe-build-${{ env.QE_RUN_TOKEN }}/candidate.json"; print(json.load(open(p))["path"]+"/bin")')
-          python3 scripts/validate_build.py --qe-bin "$SUITE" \
-            --out-dir "$RUNNER_TEMP/qe-check-${{ env.QE_RUN_TOKEN }}"
-      - name: Retain successes and failures
+        with:
+          persist-credentials: false
+          set-safe-directory: false
+      - name: Use existing tools, install to temporary storage and run core qualification
+        shell: bash
+        run: bash .github/workflows/apple-install.sh device
+      - name: Retain evidence on success or failure
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qe-evidence-${{ env.QE_RUN_TOKEN }}
+          name: device-core-${{ env.QE_CI_TOKEN }}
+          retention-days: 14
           path: |
-            ${{ runner.temp }}/qe-build-${{ env.QE_RUN_TOKEN }}/cases/
-            ${{ runner.temp }}/qe-build-${{ env.QE_RUN_TOKEN }}/*.json
-            ${{ runner.temp }}/qe-build-${{ env.QE_RUN_TOKEN }}/*.jsonl
-            ${{ runner.temp }}/qe-build-${{ env.QE_RUN_TOKEN }}/*.md
-            ${{ runner.temp }}/qe-build-${{ env.QE_RUN_TOKEN }}/source/
-            ${{ runner.temp }}/qe-build-${{ env.QE_RUN_TOKEN }}/work/suite-manifest.json
-            ${{ runner.temp }}/qe-check-${{ env.QE_RUN_TOKEN }}/cases/
-            ${{ runner.temp }}/qe-check-${{ env.QE_RUN_TOKEN }}/*.json
-            ${{ runner.temp }}/qe-check-${{ env.QE_RUN_TOKEN }}/*.jsonl
-            ${{ runner.temp }}/qe-check-${{ env.QE_RUN_TOKEN }}/*.md
-            ${{ runner.temp }}/qe-check-${{ env.QE_RUN_TOKEN }}/inputs/
-            ${{ runner.temp }}/qe-check-${{ env.QE_RUN_TOKEN }}/data/
-            ${{ runner.temp }}/qe-check-${{ env.QE_RUN_TOKEN }}/source/
-            ${{ runner.temp }}/qe-check-${{ env.QE_RUN_TOKEN }}/work/suite-manifest.json
+            ${{ runner.temp }}/qe-${{ env.QE_CI_TOKEN }}/evidence/
+            !${{ runner.temp }}/qe-${{ env.QE_CI_TOKEN }}/evidence/build/work/**
+            ${{ runner.temp }}/qe-${{ env.QE_CI_TOKEN }}/manager/attempts/*/*.json
+            ${{ runner.temp }}/qe-${{ env.QE_CI_TOKEN }}/manager/attempts/*/*.log
+            ${{ runner.temp }}/qe-${{ env.QE_CI_TOKEN }}/suite/releases/*/release.json

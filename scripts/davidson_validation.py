@@ -28,8 +28,8 @@ try:
    raise ValidationError('PSEUDOPOTENTIAL_IDENTITY',name,'BLOCKED')
   shutil.copy2(pp,ppdir/name);hashes[name]=sha256(pp)
  def paths(text):
-  text=re.sub(r"pseudo_dir\s*=\s*'[^']*'",f"pseudo_dir='{ppdir}'",text)
-  return re.sub(r"outdir\s*=\s*'[^']*'",f"outdir='{work/'tmp'}'",text)
+  text=re.sub(r"pseudo_dir\s*=\s*'[^']*'","pseudo_dir='./pseudo'",text)
+  return re.sub(r"outdir\s*=\s*'[^']*'","outdir='./tmp'",text)
  energy=last_number(expected_scf,rf'^\s*!\s+total energy\s*=\s*({NUMBER})','ground reference')
  def ground(log,work):
   m=pw_metrics(log,ranks=ranks)
