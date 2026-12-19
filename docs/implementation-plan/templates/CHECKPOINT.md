@@ -1,4 +1,4 @@
-# Agent checkpoint
+# Implementation checkpoint
 
 - Written at UTC / author:
 - Repository, branch/worktree, source revision, diff hash:
@@ -16,4 +16,4 @@
 - Conditions that would invalidate or stop that action:
 - Recovery budget remaining and applicable fallback:
 
-The next agent must verify this state before resuming. A checkpoint is a navigation aid; underlying immutable evidence establishes the result.
+Verify this state before resuming. A checkpoint is a navigation aid; underlying immutable evidence establishes the result.
