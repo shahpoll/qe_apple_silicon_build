@@ -6,7 +6,7 @@ This record reviews the **plan**, not the implementation. No W00–W15 item is c
 
 - An independent execution-plan review checked attempt/case aggregation, dependency ordering, proof ownership, clean-install feasibility, source identity and activation/rollback boundaries.
 - An independent scientific review checked per-calculation acceptance criteria, fallback equivalence, broad feature coverage and the distinction between software regression and physical adequacy.
-- The primary agent checked local document links, JSON template syntax, work-item and verification-ID references, ledger states, whitespace, and production/audit hashes against the original evidence manifest.
+- The automated review checked local document links, JSON template syntax, work-item and verification-ID references, ledger states, whitespace, and production/audit hashes against the original evidence manifest.
 
 **Material changes made following review**
 

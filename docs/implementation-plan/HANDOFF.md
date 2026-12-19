@@ -1,4 +1,4 @@
-# Instructions for the implementing agent
+# Implementation handoff
 
 **Entry condition**
 
@@ -6,7 +6,7 @@ Proceed with implementation only after a subsequent instruction authorizes it. U
 
 The workspace is `/Users/pollob/QE_macos26`; the Git repository is its child `qe_macos15_build`. Audit baseline commit is `6d5171e02181a890a720edd6ba25d1bb06af65a0`. The adjacent `q-e-qe-7.5` is a local upstream source/build tree; do not modify or reuse its mutable build artifacts as an unrecorded source of release binaries. The previously tested installation is `/Users/pollob/opt/qe-7.5`. Paths and versions must be rechecked when work resumes.
 
-At handoff creation, `docs/audit/` is existing untracked user-task work. Preserve it, including hashes and historical output. The new `docs/implementation-plan/` is also planning work, not a production fix. Do not run destructive cleanup or reset the checkout to make it look clean. Check for applicable `AGENTS.md` files again when resuming; none was found during planning.
+At handoff creation, `docs/audit/` is existing untracked user-task work. Preserve it, including hashes and historical output. The new `docs/implementation-plan/` is also planning work, not a production fix. Do not run destructive cleanup or reset the checkout to make it look clean. Check the repository for updated project instructions before resuming.
 
 **First actions after implementation is authorized**
 
@@ -18,12 +18,12 @@ At handoff creation, `docs/audit/` is existing untracked user-task work. Preserv
 
 **Work loop for every W item**
 
-1. Claim the item and record ownership, dependencies, touched files, hypothesis and proof IDs in a work record. No two agents own the same production files simultaneously.
+1. Claim the item and record ownership, dependencies, touched files, hypothesis and proof IDs in a work record. Assign each production file to only one work item at a time.
 2. Reproduce the old defect in bounded scratch, or cite the preserved exact-revision reproduction when rerunning it would add no evidence. Demonstrate the regression assertion fails on the old behavior; do not merely write a test that agrees with new implementation details.
 3. Implement the smallest coherent change. Consolidate shared result logic instead of maintaining separate success rules in smoke, campaign, wrappers and convergence scripts.
 4. Run the item's negative and positive controls, then its relevant integration proof. Record commands, versions, paths, outputs, exit codes and reference/threshold identities. Review raw evidence independently of the generated summary.
 5. If a proof fails, open a failure record immediately, preserve the attempt, classify the failure and take only the matching bounded recovery step. Continue unrelated work where safe; dependent scientific steps become `BLOCKED`.
-6. Request an independent code-and-evidence review by another agent/reviewer. Fix findings and repeat only affected checks. If no independent reviewer is available, retain `REVIEW_PENDING`; a separate self-review is useful but is not independent acceptance.
+6. Request an independent review of the code and evidence. Fix findings and repeat only affected checks. If no independent reviewer is available, retain `REVIEW_PENDING`; a separate self-review is useful but is not independent acceptance.
 7. Close the item only when its applicable proof classes and review pass. Update the ledger and checkpoint with the next eligible item. Do not use a summary count, a plot or lack of exceptions as proof.
 
 **Task and code organization**

@@ -1,6 +1,6 @@
 # Current implementation ledger — 15 October 2026
 
-User authorization superseded the original planning-only state. Owner: primary implementation agent. **No item is CLOSED.** Local implementation and proofs below are provisional until their dependencies and independent review satisfy the original closure gates. The September audit/plan and October read-only audit remain preserved.
+User authorization superseded the original planning-only state. Owner: automated implementation workflow. **No item is CLOSED.** Local implementation and proofs below are provisional until their dependencies and independent review satisfy the original closure gates. The September audit/plan and October read-only audit remain preserved.
 
 Evidence paths below are relative to `/Users/pollob/QE_macos26/remediation-2026-10-15`, except explicitly named repository sources. [Device status](../implementation-status-2026-10-15.md) gives results and limitations.
 

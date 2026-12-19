@@ -6,7 +6,7 @@ The objective is a reproducible Apple Silicon QE installation with broad, explic
 
 **Read in this order**
 
-1. [Agent instructions](AGENT_HANDOFF.md): workspace, constraints, work loop and resumption.
+1. [Implementation handoff](HANDOFF.md) covers the workspace, constraints and how to resume work.
 2. [Implementation sequence](IMPLEMENTATION_SEQUENCE.md): dependencies, changes, exact proof cases and closure gates for W00–W15.
 3. [Audit protocol](AUDIT_PROTOCOL.md): result states, evidence, review, failure records and reference governance.
 4. [Recovery playbook](RECOVERY_PLAYBOOK.md): fallback ladders, likely causes, stop rules and equivalence limits.
