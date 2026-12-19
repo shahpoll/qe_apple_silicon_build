@@ -23,7 +23,7 @@ def main():
         command=mpi_command(exe,args,ranks,binding=shlex.split(os.environ.get('QE_BINDING','--bind-to none')))
         evidence=safe_new_directory(None, 'wrapper')
         write_json(evidence/'manifest.json',{'argv':command,'cwd':str(Path.cwd()),'requested_ranks':ranks,'suite':str(suite),'threads':{k:runtime_env()[k] for k in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','VECLIB_MAXIMUM_THREADS']}})
-        result=run_process(command,Path.cwd(),evidence,float(os.environ.get('QE_TIMEOUT','1800')))
+        result=run_process(command,Path.cwd(),evidence,float(os.environ.get('QE_TIMEOUT','1800')),user_input=True)
         text=(evidence/'stdout.log').read_text(errors='replace')
         sys.stdout.write(text)
         sys.stderr.write((evidence/'stderr.log').read_text(errors='replace'))

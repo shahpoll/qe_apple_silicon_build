@@ -4,7 +4,26 @@
     "url": "https://gitlab.com/QEF/q-e/-/archive/qe-7.5/q-e-qe-7.5.tar.gz",
     "sha256": "7e1f7a9a21b63192f5135218bee20a5321b66582e4756536681b76e9c59b3cc8",
     "root": "q-e-qe-7.5",
-    "provenance": "Official HTTPS archive authenticated and frozen before candidate build"
+    "provenance": "Official HTTPS archive authenticated and frozen before candidate build",
+    "external": {
+      "wannier90": {
+        "url": "https://github.com/wannier-developers/wannier90.git",
+        "commit": "1d6b187374a2d50b509e5e79e2cab01a79ff7ce1",
+        "sparse": {
+          "tree": "86ad35facad0b66a187d5e6401a9382169ded1a2",
+          "directory": "src",
+          "license": "LICENSE"
+        }
+      },
+      "mbd": {
+        "url": "https://github.com/libmbd/libmbd.git",
+        "commit": "89a3cc199c0a200c9f0f688c3229ef6b9a8d63bd"
+      },
+      "devxlib": {
+        "url": "https://gitlab.com/max-centre/components/devicexlib.git",
+        "commit": "a6b89ef77b1ceda48e967921f1f5488d2df9226d"
+      }
+    }
   },
   "pwtk-3.2": {
     "url": "https://pwtk.ijs.si/download/pwtk-3.2.tar.gz",

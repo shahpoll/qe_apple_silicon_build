@@ -18,13 +18,13 @@ def smoke(args) -> int:
             raise ValidationError('FIXTURE_IDENTITY', f'Fixture identity mismatch: {path}', 'ERROR')
     campaign = Campaign(args.out_dir, ['silicon_scf'], suite, 'silicon-smoke')
     try:
-        text = input_path.read_text().replace("pseudo_dir='../cases/common/pp'", f"pseudo_dir='{pp_path.parent}'")
+        text = input_path.read_text()
         def validate(log, work):
-            metrics = pw_metrics(log, ranks=ranks, require_fermi=True)
+            metrics = pw_metrics(log, ranks=ranks, require_fermi=True, direct=args.direct)
             assertions = [scalar_assertion(k, metrics[k], v['value'], v['atol'], units=v['units']) for k,v in reference['metrics'].items()]
             return {'metrics': metrics, 'assertions': assertions}
         campaign.case('silicon_scf', mpi_command(executable(suite, 'pw.x'), ['-in', '{input}'], ranks, args.direct),
-                      text=text, validator=validate, timeout=args.timeout, metadata={'reference_sha256': sha256(ref_path), 'reference_status':reference['reference_status'], 'requested_ranks':ranks})
+                      text=text, validator=validate, timeout=args.timeout, metadata={'reference_sha256': sha256(ref_path), 'reference_status':reference['reference_status'], 'requested_ranks':ranks,'direct':args.direct})
     finally:
         result = campaign.finish()
     return result
