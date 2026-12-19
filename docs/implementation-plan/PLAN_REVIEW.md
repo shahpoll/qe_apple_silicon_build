@@ -1,6 +1,6 @@
 # Planning audit record
 
-This record reviews the **plan**, not the implementation. No W00–W15 item is completed by this review, and no new QE calculation, installation, dependency upgrade or production-code fix was performed during planning.
+This record reviews the **plan**, not the implementation. No W00-W15 item is completed by this review, and no new QE calculation, installation, dependency upgrade or production-code fix was performed during planning.
 
 **Review performed**
 

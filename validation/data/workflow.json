@@ -1,0 +1,160 @@
+{
+  "build_1": {
+    "programs": 107,
+    "installed_checks": 5,
+    "raw_comparison": {
+      "settings": [],
+      "bands": [
+        0.0,
+        0.0
+      ],
+      "dos": [
+        0.0
+      ],
+      "pdos": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "manual": {
+      "checks": 21,
+      "dataset_sha256": "3b72d1372d8eec88f8361722709b5400da58ee2f6405153a6c1a35edc1bf9848",
+      "summary_sha256": "a00d7a766658a60545cf586000fefea4b3eedbf2955a01de942588ba86a1f5bc",
+      "stage_ranks": {
+        "pw_scf": 2,
+        "pw_bands": 2,
+        "bands_post": 1,
+        "pw_nscf": 2,
+        "dos": 1,
+        "projwfc": 1
+      },
+      "source_sha256": {
+        "silicon.bands.xml": "c6e1c11a08bc0c91f5a80faad7c5b6d48856140bc65a554cec9cee1c1476529b",
+        "silicon.bands.dat.gnu": "a52e2eb9e41ced6400756658b25c4ebc1da90806a81371ec772d9cad147ef3ab",
+        "silicon.dos": "a503f358a4b65fbc0b0ab7f37ee7539299cf9a0d55f12ffcb5949bbb884d9ab1",
+        "silicon.pdos_tot": "82314bfdb9c94fe6ccb3090dda48494bf49c6a500d3fa8a5ef9e8511c3b35e49",
+        "silicon.pdos_atm#1(Si)_wfc#1(s)": "6e78edca5380a5438d73ad23ea517f6be7479456ebb3228c3390965d3142ec81",
+        "silicon.pdos_atm#1(Si)_wfc#2(p)": "e695511232b6feda5f2cbc8352641dfc47f2940070c7ecf13dad3992f651d6ff",
+        "silicon.pdos_atm#2(Si)_wfc#1(s)": "6e78edca5380a5438d73ad23ea517f6be7479456ebb3228c3390965d3142ec81",
+        "silicon.pdos_atm#2(Si)_wfc#2(p)": "e695511232b6feda5f2cbc8352641dfc47f2940070c7ecf13dad3992f651d6ff"
+      }
+    },
+    "pwtk": {
+      "checks": 12,
+      "dataset_sha256": "a4b44ec499fc6d9fa364d291cc5fd06c7ceb64efea6fdf7892df0dfb8e1419a6",
+      "summary_sha256": "1259ae9fdebeb7d0857b7644207a1fa76d13f46a3e0f82b0bd80edced9b91998",
+      "stage_ranks": {
+        "pw_scf": 2,
+        "pw_bands": 2,
+        "bands_post": 1,
+        "pw_nscf": 2,
+        "dos": 1,
+        "projwfc": 1
+      },
+      "source_sha256": {
+        "silicon.bands.xml": "1cc8b1249752af3062f0b8b7bc14b31c01957cfe46c9561c84e7e07eb8c841b0",
+        "silicon.bands.dat.gnu": "a52e2eb9e41ced6400756658b25c4ebc1da90806a81371ec772d9cad147ef3ab",
+        "silicon.dos": "a503f358a4b65fbc0b0ab7f37ee7539299cf9a0d55f12ffcb5949bbb884d9ab1",
+        "silicon.pdos_tot": "82314bfdb9c94fe6ccb3090dda48494bf49c6a500d3fa8a5ef9e8511c3b35e49",
+        "silicon.pdos_atm#1(Si)_wfc#1(s)": "6e78edca5380a5438d73ad23ea517f6be7479456ebb3228c3390965d3142ec81",
+        "silicon.pdos_atm#1(Si)_wfc#2(p)": "e695511232b6feda5f2cbc8352641dfc47f2940070c7ecf13dad3992f651d6ff",
+        "silicon.pdos_atm#2(Si)_wfc#1(s)": "6e78edca5380a5438d73ad23ea517f6be7479456ebb3228c3390965d3142ec81",
+        "silicon.pdos_atm#2(Si)_wfc#2(p)": "e695511232b6feda5f2cbc8352641dfc47f2940070c7ecf13dad3992f651d6ff"
+      }
+    }
+  },
+  "settings": {
+    "fixture": "canonical-silicon-workflow-v2",
+    "bands_solver": {
+      "diagonalization": "david",
+      "diago_david_ndim": 4,
+      "scope": "Increase the Davidson subspace for bands only. Reject unconverged eigenvectors."
+    },
+    "scf_mesh": [
+      8,
+      8,
+      8
+    ],
+    "nscf_mesh": [
+      12,
+      12,
+      12
+    ],
+    "nbnd": 36,
+    "ecutwfc_ry": 30,
+    "ecutrho_ry": 240,
+    "dos_degauss_ry": 0.00147,
+    "pdos_degauss_ry": 0.02,
+    "pseudopotential_sha256": "669fb75395a9d26973b0ea1ce8223bbcb30d3396c5d48bf5e794d1243c52375a"
+  },
+  "build_2": {
+    "programs": 107,
+    "installed_checks": 5,
+    "raw_comparison": {
+      "settings": [],
+      "bands": [
+        0.0,
+        0.0
+      ],
+      "dos": [
+        0.0
+      ],
+      "pdos": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "manual": {
+      "checks": 21,
+      "dataset_sha256": "fef3c8ba4890e0413b53d38048cf79a4af75e3caf0b2ca26539447489c4d6660",
+      "summary_sha256": "b860b9f1609e6a23289824817aa3188df2a401dfec8d56c6605758579ed0d1b3",
+      "stage_ranks": {
+        "pw_scf": 2,
+        "pw_bands": 2,
+        "bands_post": 1,
+        "pw_nscf": 2,
+        "dos": 1,
+        "projwfc": 1
+      },
+      "source_sha256": {
+        "silicon.bands.xml": "5ddf088daf809c53ee6d62f18c491f872647676a340bd7fe6fb7b425af49d450",
+        "silicon.bands.dat.gnu": "a52e2eb9e41ced6400756658b25c4ebc1da90806a81371ec772d9cad147ef3ab",
+        "silicon.dos": "a503f358a4b65fbc0b0ab7f37ee7539299cf9a0d55f12ffcb5949bbb884d9ab1",
+        "silicon.pdos_tot": "82314bfdb9c94fe6ccb3090dda48494bf49c6a500d3fa8a5ef9e8511c3b35e49",
+        "silicon.pdos_atm#1(Si)_wfc#1(s)": "6e78edca5380a5438d73ad23ea517f6be7479456ebb3228c3390965d3142ec81",
+        "silicon.pdos_atm#1(Si)_wfc#2(p)": "e695511232b6feda5f2cbc8352641dfc47f2940070c7ecf13dad3992f651d6ff",
+        "silicon.pdos_atm#2(Si)_wfc#1(s)": "6e78edca5380a5438d73ad23ea517f6be7479456ebb3228c3390965d3142ec81",
+        "silicon.pdos_atm#2(Si)_wfc#2(p)": "e695511232b6feda5f2cbc8352641dfc47f2940070c7ecf13dad3992f651d6ff"
+      }
+    },
+    "pwtk": {
+      "checks": 12,
+      "dataset_sha256": "33a879be29a4d7b1b28e8b8764d19cbcb64cbe72c59668dcb4e64563800da382",
+      "summary_sha256": "7a58ed926f13ef1e83f553406b172830d09ac83a2dfe033e452956b85a6d2bde",
+      "stage_ranks": {
+        "pw_scf": 2,
+        "pw_bands": 2,
+        "bands_post": 1,
+        "pw_nscf": 2,
+        "dos": 1,
+        "projwfc": 1
+      },
+      "source_sha256": {
+        "silicon.bands.xml": "46b6d26195d6c1524d7b27d202289cba5ee71a9baf98c5e5ac0d05211bda7718",
+        "silicon.bands.dat.gnu": "a52e2eb9e41ced6400756658b25c4ebc1da90806a81371ec772d9cad147ef3ab",
+        "silicon.dos": "a503f358a4b65fbc0b0ab7f37ee7539299cf9a0d55f12ffcb5949bbb884d9ab1",
+        "silicon.pdos_tot": "82314bfdb9c94fe6ccb3090dda48494bf49c6a500d3fa8a5ef9e8511c3b35e49",
+        "silicon.pdos_atm#1(Si)_wfc#1(s)": "6e78edca5380a5438d73ad23ea517f6be7479456ebb3228c3390965d3142ec81",
+        "silicon.pdos_atm#1(Si)_wfc#2(p)": "e695511232b6feda5f2cbc8352641dfc47f2940070c7ecf13dad3992f651d6ff",
+        "silicon.pdos_atm#2(Si)_wfc#1(s)": "6e78edca5380a5438d73ad23ea517f6be7479456ebb3228c3390965d3142ec81",
+        "silicon.pdos_atm#2(Si)_wfc#2(p)": "e695511232b6feda5f2cbc8352641dfc47f2940070c7ecf13dad3992f651d6ff"
+      }
+    }
+  }
+}

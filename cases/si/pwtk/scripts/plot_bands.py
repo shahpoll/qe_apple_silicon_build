@@ -1,17 +1,9 @@
 #!/usr/bin/env python3
-"""Regenerate silicon band structure plot for the PWTK workflow."""
-
-import pathlib
+"""Analyze an external pwtk dataset with the standard QE helper."""
+from pathlib import Path
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[4]
-COMMON_SCRIPTS = ROOT / "cases" / "common" / "scripts"
-if str(COMMON_SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(COMMON_SCRIPTS))
-
-import plot_si_bands  # type: ignore  # pylint: disable=import-error
-
-BASE_DIR = pathlib.Path(__file__).resolve().parents[1]
-
 if __name__ == "__main__":
-    plot_si_bands.main(BASE_DIR)
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from analysis_cli import analyze
+    analyze("pwtk", "plot_si_bands")

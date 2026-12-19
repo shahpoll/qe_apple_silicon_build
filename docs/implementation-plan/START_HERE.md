@@ -1,13 +1,13 @@
 # QE reliability implementation handoff
 
-Status updated 15 October 2026: **IMPLEMENTED IN PART — PROOF AND INDEPENDENT REVIEW PENDING.** The user subsequently authorized remediation using curl and existing tools without Homebrew. See the [current status](../implementation-status-2026-10-15.md) and work ledger. Historical proof requirements below remain applicable; publication has not been authorized.
+Status updated 15 October 2026: **IMPLEMENTED IN PART - PROOF AND INDEPENDENT REVIEW PENDING.** The user subsequently authorized remediation using curl and existing tools without Homebrew. See the [current status](../implementation-status-2026-10-15.md) and work ledger. Historical proof requirements below remain applicable; publication has not been authorized.
 
 The objective is a reproducible Apple Silicon QE installation with broad, explicitly tested calculation support, trustworthy verdicts, preserved evidence, bounded recovery, and safe upgrades. No finite test suite can certify arbitrary materials or every possible combination of QE options. The required behavior for an untested or failed case is a precise diagnosis and an honest capability status, never an invented success.
 
 **Read in this order**
 
 1. [Implementation handoff](HANDOFF.md) covers the workspace, constraints and how to resume work.
-2. [Implementation sequence](IMPLEMENTATION_SEQUENCE.md): dependencies, changes, exact proof cases and closure gates for W00–W15.
+2. [Implementation sequence](IMPLEMENTATION_SEQUENCE.md): dependencies, changes, exact proof cases and closure gates for W00-W15.
 3. [Audit protocol](AUDIT_PROTOCOL.md): result states, evidence, review, failure records and reference governance.
 4. [Recovery playbook](RECOVERY_PLAYBOOK.md): fallback ladders, likely causes, stop rules and equivalence limits.
 5. [Verification matrix](VERIFICATION_MATRIX.md): installation, adversarial and scientific cases; support profiles and release gates.

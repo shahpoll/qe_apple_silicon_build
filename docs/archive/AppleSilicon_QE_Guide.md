@@ -1,4 +1,4 @@
-# Quantum ESPRESSO 7.4.1 on Apple Silicon (M4) — Reproducible Playbook
+# Quantum ESPRESSO 7.4.1 on Apple Silicon (M4) - Reproducible Playbook
 
 This guide assumes a clean macOS 15.3 environment with Command Line Tools (CLT) installed (`xcode-select --install`). All commands are executed from the repository root (`qe_macm4_build`).
 
@@ -16,11 +16,11 @@ Notes:
 
 The repository ships with a case-oriented layout:
 
-- `cases/common/pp` — shared pseudopotentials (PSLibrary ultrasoft Si is provided).
-- `cases/common/scripts` — reusable plotting/analysis helpers.
-- `cases/si/manual` — manual QE run (data, logs, plots, wrappers).
-- `cases/si/pwtk` — PWTK-driven reproduction of the manual run.
-- `cases/si/comparison` — overlays and diff metrics between the two workflows.
+- `cases/common/pp` - shared pseudopotentials (PSLibrary ultrasoft Si is provided).
+- `cases/common/scripts` - reusable plotting/analysis helpers.
+- `cases/si/manual` - manual QE run (data, logs, plots, wrappers).
+- `cases/si/pwtk` - PWTK-driven reproduction of the manual run.
+- `cases/si/comparison` - overlays and diff metrics between the two workflows.
 
 If you are bootstrapping from scratch, create the directories above before populating them.
 

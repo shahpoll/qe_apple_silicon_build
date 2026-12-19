@@ -1,117 +1,134 @@
-# Installation guide
+# Install Quantum ESPRESSO 7.5 on Apple Silicon
 
-Start with the [README quick start](../README.md). This guide explains prerequisites, installation locations, checksums, and recovery.
+The [RC1 release](https://github.com/shahpoll/qe_apple_silicon_build/releases/tag/v2.0.0-rc.1) contains a small command-line manager. The manager downloads the QE source, compiles it on your Mac and checks the new programs before selecting them for use.
+
+| Your starting point | Next step |
+|---|---|
+| This is your first installation | Check the [prerequisites](#prerequisites), then use the [README quick start](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/README.md). |
+| The manager installed but the build stopped | [Resume with the installed manager](#resume-with-the-installed-manager). |
+| The quick start finished successfully | [Select QE in a new terminal](#select-qe-in-a-new-terminal) or [run the silicon example](Workflow_Basics.md). |
 
 ## Prerequisites
 
-This preview targets native **arm64 macOS** and pins Quantum ESPRESSO 7.5. The recorded numerical study used an M4 with 16 GiB RAM and macOS 26.3. Intel Macs, Rosetta, and other OS/toolchain combinations have not been qualified by that study.
+Use a native Apple Silicon terminal with internet access. Reserve at least **8 GiB** on the build volume and extra space for calculation records. The core checks need four available MPI slots even when compilation uses only two jobs.
 
-The manager uses an existing compiler and numerical-library stack. It does not provision that stack. You need:
-
-- Apple Command Line Tools. `xcode-select -p` should print the selected developer directory. If they are absent, Apple's `xcode-select --install` opens the installation dialog.
-- [Python 3.12+](https://www.python.org/downloads/macos/). Check `python3 --version`. If a suitable Python has a different name, set `QE_PYTHON` to its absolute executable path.
-- curl, Git, and [CMake](https://cmake.org/download/).
-- [GNU Fortran](https://gcc.gnu.org/fortran/) and a compatible [MPI installation](https://docs.open-mpi.org/en/main/installing-open-mpi/index.html). The `mpif90` wrapper must use the same Fortran compiler/runtime as the QE build. Keep the C and Fortran MPI wrappers in one installation.
-- An existing [OpenBLAS](https://github.com/OpenMathLib/OpenBLAS) library providing BLAS and LAPACK. Set `QE_BLAS_LIBRARY` to its `libopenblas.dylib` file, or pass `--blas-library` explicitly. A directory is insufficient.
-
-Existing tools may come from any coherent installation. Their location does not require running a package manager. If you do not yet have a working Fortran/MPI/OpenBLAS stack, arrange that first using the upstream installation documentation; this project will report missing prerequisites instead of guessing or replacing tools.
-
-The prerequisite check is read-only:
+Run these checks in Terminal. They leave your installed software unchanged.
 
 ```sh
-qe-apple-silicon-build doctor --blas-library /path/to/libopenblas.dylib
+uname -m
+xcode-select -p
+df -h "$HOME"
+export QE_PYTHON="${QE_PYTHON:-python3}"
+"$QE_PYTHON" -c 'import platform, sys; print(platform.machine(), sys.version)'
+for tool in curl git cmake clang otool gfortran mpicc mpif90 mpirun
+do
+  command -v "$tool" || echo "Missing $tool"
+done
 ```
 
-`doctor --work-dir /Volumes/Work/qe-runs` checks the volume you intend to use. A clean build requires at least 8 GiB free. Larger scientific studies and retained evidence need additional space.
+Both the shell and the Python interpreter should report `arm64`. The manager uses the native tools already installed on your system. Install missing components separately and make sure their executable directories are on `PATH`.
 
-## Install the manager
+- **Apple developer tools.** If `xcode-select -p` fails, run `xcode-select --install` and finish the installation dialog.
+- **[Python](https://www.python.org/downloads/macos/) and [CMake](https://cmake.org/download/).** Use Python 3.12 or newer and CMake 3.20 or newer. Check `cmake --version`. To select an installed Python 3.13, for example, run `export QE_PYTHON="$(command -v python3.13)"` and repeat the Python check.
+- **[GNU Fortran](https://gcc.gnu.org/fortran/) and [Open MPI](https://docs.open-mpi.org/en/main/installing-open-mpi/index.html).** Use `mpicc`, `mpif90` and `mpirun` from the same Open MPI installation. Check `mpif90 --showme:command` against your chosen GNU Fortran compiler. The launcher must support local MPI jobs.
+- **[OpenBLAS](https://github.com/OpenMathLib/OpenBLAS).** Use a native dynamic library with BLAS and LAPACK. The next step finds the file that RC1 needs.
 
-The README downloads `install.sh` from the versioned preview release. With no archive arguments, it downloads that release's `manager.json`, then checks the specified archive against its SHA256 before extraction or execution. This trusts the publisher's HTTPS release, not an independent signature.
+### Find your OpenBLAS library
 
-The default locations are:
-
-| Content | Location |
-|---|---|
-| Public manager command | `~/.local/bin/qe-apple-silicon-build` |
-| Versioned manager packages | `~/.local/share/qe-manager/releases/` |
-| Manager-install logs | `~/.local/share/qe-manager/attempts/` |
-| Versioned QE suites | `~/.local/share/qe/releases/` |
-| Selected qualified QE suite | `~/.local/share/qe/current/bin/` |
-| Build/calculation evidence | `~/.local/state/qe/runs/` |
-
-Add `~/.local/bin` to PATH in each terminal, or put the export line from the README in your shell configuration. No administrator access is needed for these user-owned locations.
-
-To use different manager locations:
+If you already set `QE_BLAS_LIBRARY`, keep it. Otherwise, the following command lists common locations without invoking a package manager.
 
 ```sh
-bash qe-install.sh \
-  --manager-prefix "$HOME/Applications/qe-manager" \
-  --bin-dir "$HOME/Applications/bin"
-export PATH="$HOME/Applications/bin:$PATH"
+printf 'Current setting  %s\n' "${QE_BLAS_LIBRARY:-unset}"
+for lib in /opt/homebrew/opt/openblas/lib/libopenblas.dylib \
+           /opt/local/lib/libopenblas.dylib /usr/local/lib/libopenblas.dylib \
+           "$HOME/.local/lib/libopenblas.dylib"
+do
+  if [ -f "$lib" ]
+  then
+    printf '%s\n' "$lib"
+  fi
+done
 ```
 
-The installer preserves unrelated commands. Reinstalling an already stored manager archive returns `RELEASE_EXISTS`; use the installed command instead. A future manager version uses a new versioned package.
-
-## Verify downloaded assets yourself
-
-The preview release provides `install.sh`, `manager.json`, `qe-manager.tar.gz`, and `SHA256SUMS`. Download all four from the **same release** into one new directory, then run:
+If your library lives elsewhere, search its installation directory with `find /path/to/prefix -name 'libopenblas*.dylib'`. If you find no copy, install OpenBLAS before continuing. Set the variable to the **absolute file path** you found. The example preserves a nonempty setting and otherwise selects the first path. Substitute your actual library if it is elsewhere.
 
 ```sh
-shasum -a 256 -c SHA256SUMS
+export QE_BLAS_LIBRARY="${QE_BLAS_LIBRARY:-/opt/homebrew/opt/openblas/lib/libopenblas.dylib}"
+lipo -archs "$QE_BLAS_LIBRARY"
 ```
 
-For an explicit archive/checksum installation, supply both values:
+Confirm that `arm64` appears in the output. RC1 reads the exported variable for both `doctor` and `install`. Passing `--blas-library` to a single command applies only to that command.
+
+For a first installation, run the [quick start](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/README.md) in this same terminal. Its shell settings are temporary. After a successful run, the installed manager and QE suite remain on disk.
+
+## Resume with the installed manager
+
+If the installer printed `Installed manager` or `RELEASE_EXISTS`, check the existing installation before downloading anything else. The following commands assume the default locations. Repeat the Python and OpenBLAS selections above if you opened a new terminal.
 
 ```sh
-bash qe-install.sh \
-  --source-url "https://github.com/shahpoll/qe_apple_silicon_build/releases/download/v2.0.0-rc.1/qe-manager.tar.gz" \
-  --source-sha256 THE_ARCHIVE_SHA256_FROM_SHA256SUMS
+manager="$HOME/.local/bin/qe-apple-silicon-build"
+readlink "$HOME/.local/share/qe-manager/current"
+"$manager" help
 ```
 
-The automatic manifest path avoids manually copying a checksum; the explicit form is useful for reproducible scripts. A mismatch fails and preserves its logs.
+The default RC1 manager link points to `releases/9a0060f021213d0e791ce4226767884573d8aca0067edf0aee0b8b4c903b7386`, the archive's SHA256 directory. If the link or command is missing, inspect the latest `result.json` under `~/.local/share/qe-manager/attempts/`. An existing archive alone does not confirm the command was linked. If the link selects a different release, check its own instructions.
 
-## Build and qualify QE
+### Build and qualify QE
 
-The recommended starting point is:
+Once the RC1 command works, **skip the installer download**. If the intended QE suite is already active, go to [select QE](#select-qe-in-a-new-terminal). Otherwise, clear any previous suite selection before the new build. Run the commands in order and stop at the first failure.
 
 ```sh
-export QE_BLAS_LIBRARY="/path/to/libopenblas.dylib"
-qe-apple-silicon-build install --profile core --jobs 2 --activate
+unset QE_BIN_PATH QE_PW_BIN
+"$manager" doctor &&
+  "$manager" install --profile core --jobs 2 --activate
+```
+
+`doctor` checks tool availability, architecture, developer tools, the library path and disk space. Compilation and numerical tests check whether those components work together. If you use another volume for builds, point `doctor --work-dir` at that volume.
+
+RC1 defaults to the larger `workstation` profile. Specify `--profile core` for automatic activation. The manager first runs five build checks, including an upstream silicon calculation. Once these pass, `--activate` requests the 21 core checks before switching `current`. Keep both output directory names. A passing build alone leaves qualification unresolved.
+
+To inspect a candidate before switching, omit `--activate`. Use its reported `bin` directory with `check --profile core --qe-bin ...`. For a custom location, supply `--install-prefix` for the QE releases and `--out-dir` for a new build directory outside the manager. The [command reference](Command_Reference.md) gives the activation arguments.
+
+## Select QE in a new terminal
+
+These settings select the default active suite in your current shell. Restore `QE_PYTHON` first if you use a different interpreter. Adding the two directories to `PATH` makes both the manager and `pw.x` available by name.
+
+```sh
+unset QE_PW_BIN
 export QE_BIN_PATH="$HOME/.local/share/qe/current/bin"
+export PATH="$HOME/.local/bin:$QE_BIN_PATH:$PATH"
+command -v qe-apple-silicon-build
+command -v pw.x
+qe-apple-silicon-build smoke --qe-bin "$QE_BIN_PATH" --ranks 2
 ```
 
-This compiles all default QE build targets, inventories the generated programs and their dependencies, then runs the **core** qualification before updating the dedicated prefix's `current` pointer. Extra installed programs do not inherit numerical qualification from the core checks.
-
-To keep the candidate inactive for inspection, omit `--activate`. The command prints its candidate path; use that exact `bin` directory for `check --qe-bin ...`. The default `workstation` profile stays inactive until comprehensive qualification and independent review are available. Start with `--profile core` as shown above.
-
-For a different QE prefix or build volume:
-
-```sh
-qe-apple-silicon-build install --profile core --jobs 2 \
-  --install-prefix /Volumes/Work/qe \
-  --out-dir /Volumes/Work/qe-runs/build-001 \
-  --blas-library /path/to/libopenblas.dylib
-```
-
-Every `--out-dir` must be new and outside the source or installed package. Builds use existing tools, verified QE source, and separate source/build trees. They never copy over an old unversioned `bin` directory.
+Check that the paths match the intended installation and that the smoke test reports `PASS`. Use the [silicon workflow](Workflow_Basics.md) for bands, spectra and phonons.
 
 ## Files and recovery
 
-Keep each run's `VALIDATION_REPORT.md`, `summary.json`, `campaign.json`, and per-case inputs/logs together. `status RUN_DIRECTORY` checks the terminal evidence. A failed build or calculation is retained; diagnose its typed reason before creating a new attempt. See [troubleshooting](Troubleshooting.md).
+| Contents | Default location |
+|---|---|
+| Installed manager command | `~/.local/bin/qe-apple-silicon-build` |
+| Manager releases and installer attempts | `~/.local/share/qe-manager/releases/` and `~/.local/share/qe-manager/attempts/` |
+| QE releases and selected suite | `~/.local/share/qe/releases/` and `~/.local/share/qe/current/` |
+| Build and calculation records | `~/.local/state/qe/runs/` |
 
-`update` builds another versioned QE candidate using the same arguments as `install`. It does not update shared dependencies. Activation and `rollback` require an explicit release path and its matching qualification report; see [command reference](Command_Reference.md). Rollback checks dependency hashes and OS identity again. It cannot restore changed macOS or shared libraries.
+Use `qe-apple-silicon-build status RUN_DIRECTORY` with a printed output directory. A build and its nested `qualification/` have separate reports. Inspect both if the new release was never selected. Preserve each full directory, including `campaign.json`, `summary.json`, `VALIDATION_REPORT.md` and the per-case inputs and logs. See [troubleshooting](Troubleshooting.md) for common failures.
 
-The manager does not remove old evidence automatically. Review owned run directories before any manual cleanup; do not delete files belonging to another installation.
+A retry needs a fresh output directory. `update` creates another QE candidate. `rollback` rechecks the previous release and its matching qualification against the installed libraries and operating system. It cannot restore an older system library.
 
-## Local or offline manager installation
+## Verify downloaded assets yourself
 
-From a source checkout:
+For a separate integrity check, download `install.sh`, `manager.json`, `qe-manager.tar.gz` and `SHA256SUMS` from the [same RC1 release](https://github.com/shahpoll/qe_apple_silicon_build/releases/tag/v2.0.0-rc.1) into an empty folder. From that folder run `shasum -a 256 -c SHA256SUMS`. All three named files should report `OK`. The checksums rely on the release publisher.
+
+### Install the manager from local files
+
+If you already verified those files and have no installed manager, you can use the local archive instead of the quick start's download step. Run this in the folder containing all four files, then [build QE](#resume-with-the-installed-manager).
 
 ```sh
-python3 scripts/package_release.py --out-dir "$HOME/qe-manager-package-001"
-bash install.sh --local-file \
-  --source-url "file://$HOME/qe-manager-package-001/qe-manager.tar.gz" \
-  --source-sha256 THE_PRINTED_ARCHIVE_SHA256
+archive_url=$("${QE_PYTHON:-python3}" -c 'from pathlib import Path; print(Path("qe-manager.tar.gz").resolve().as_uri())')
+bash install.sh --local-file --source-url "$archive_url" \
+  --source-sha256 9a0060f021213d0e791ce4226767884573d8aca0067edf0aee0b8b4c903b7386
 ```
 
-This installs the manager from local files. A fresh QE build still needs the pinned source archive and the external source dependencies used by CMake; this command does not promise a fully offline QE build.
+To change where the manager lives, add `--manager-prefix` and `--bin-dir` to the installer command. These options are separate from the QE installation prefix. A local manager archive covers the manager only. The RC1 build can still require network access to download QE and its external dependencies.

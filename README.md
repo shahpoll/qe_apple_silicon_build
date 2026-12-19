@@ -1,91 +1,84 @@
-# Quantum ESPRESSO on Apple Silicon
+# Quantum ESPRESSO 7.5 on Apple Silicon
 
-[![Checks](https://github.com/shahpoll/qe_apple_silicon_build/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/shahpoll/qe_apple_silicon_build/actions/workflows/checks.yml)
-[![QE 7.5](https://img.shields.io/badge/Quantum_ESPRESSO-7.5-blue)](https://www.quantum-espresso.org/)
-[![MIT](https://img.shields.io/badge/installer-MIT-green)](LICENSE)
+The [RC1 manager](https://github.com/shahpoll/qe_apple_silicon_build/releases/tag/v2.0.0-rc.1) builds Quantum ESPRESSO from source and tests the new suite on silicon before activating it.
 
-Build **Quantum ESPRESSO 7.5** on a Mac with Apple Silicon, check the installation with real calculations, and keep a clear record of what passed and what failed.
+[Install](#first-install) · [Resume](docs/INSTALL.md#resume-with-the-installed-manager) · [Silicon results](#silicon-results) · [Validation limits](docs/VALIDATION.md)
 
-Quantum ESPRESSO is a collection of scientific programs for electronic-structure calculations. This project provides the installation manager and reproducible example workflows around it. It downloads verified source archives and compiles QE locally using your existing tools.
+## First install
 
-**Preview release:** [v2.0.0-rc.1](https://github.com/shahpoll/qe_apple_silicon_build/releases/tag/v2.0.0-rc.1). The core workflow has been tested on an M4 running macOS 26.3. Advanced calculations have known failures and missing references; see [validation status](docs/VALIDATION.md).
+**Paste this block into Terminal** on a Mac with the [native tools](docs/INSTALL.md#prerequisites) and 8 GiB free. It verifies the download, builds QE and runs a final two-rank test. No Homebrew command is needed.
 
-[Installation guide](docs/INSTALL.md) · [Example workflows](docs/Workflow_Basics.md) · [Troubleshooting](docs/Troubleshooting.md) · [Command reference](docs/Command_Reference.md)
-
-## Before you start
-
-You need a **native Apple Silicon macOS environment** and these tools already installed:
-
-| Requirement | Purpose |
-|---|---|
-| Apple Command Line Tools | C compiler, SDK, and development utilities |
-| Python 3.12 or newer | Installer and validation commands |
-| curl, Git, and CMake | Download and build the source |
-| gfortran and a compatible MPI installation | Fortran compiler plus `mpicc`, `mpif90`, and `mpirun` |
-| An existing OpenBLAS library | BLAS/LAPACK numerical routines |
-| At least 8 GiB free for a clean build | Source, build files, and retained evidence |
-
-The installer **does not require or invoke Homebrew** and does not install compilers or upgrade shared libraries. Starting with a stock Mac? Read [prerequisites](docs/INSTALL.md#prerequisites) first. NumPy and Matplotlib are optional plotting tools; numerical checks use Python's standard library.
-
-## Quick start
-
-### 1. Install the manager
-
-Download the preview installer, then run it:
+You need Python 3.12+, Apple developer tools, curl, Git, CMake, GNU Fortran, MPI and OpenBLAS. If your library is outside the default path below, [set `QE_BLAS_LIBRARY` first](docs/INSTALL.md#find-your-openblas-library).
 
 ```sh
-curl --fail --location --proto '=https' --proto-redir '=https' \
-  https://github.com/shahpoll/qe_apple_silicon_build/releases/download/v2.0.0-rc.1/install.sh \
-  --output qe-install.sh
-bash qe-install.sh
-export PATH="$HOME/.local/bin:$PATH"
+(
+  set -e
+  unset QE_BIN_PATH QE_PW_BIN
+  export QE_PYTHON="${QE_PYTHON:-python3}"
+  export QE_BLAS_LIBRARY="${QE_BLAS_LIBRARY:-/opt/homebrew/opt/openblas/lib/libopenblas.dylib}"
+  installer=$(mktemp "${TMPDIR:-/tmp}/qe-install.XXXXXXXX")
+  curl -fsSL --proto '=https' --proto-redir '=https' -o "$installer" \
+    https://github.com/shahpoll/qe_apple_silicon_build/releases/download/v2.0.0-rc.1/install.sh
+  sha256=8b9131ac64b352a656b3353e2bcf68c61def2e67d42fa1c611224c6db618b6b4
+  printf '%s  %s\n' "$sha256" "$installer" | shasum -a 256 -c -
+  bash "$installer"
+  manager="$HOME/.local/bin/qe-apple-silicon-build"
+  "$manager" doctor
+  "$manager" install --profile core --jobs 2 --activate
+  "$manager" smoke --qe-bin "$HOME/.local/share/qe/current/bin" --ranks 2
+)
 ```
 
-This installs the small manager. **QE itself is built in the next step.** The installer obtains the versioned release manifest and verifies the manager archive's SHA256 before extraction. It saves its download and installation logs.
+**On success**, the smoke test prints `PASS` and a results directory. The selected executable is `~/.local/share/qe/current/bin/pw.x`. [Run a silicon example](docs/Workflow_Basics.md) or [add QE to your shell](docs/INSTALL.md#select-qe-in-a-new-terminal).
 
-### 2. Check your tools and build QE
+**If you already installed the manager**, [resume here](docs/INSTALL.md#resume-with-the-installed-manager). A failed build check leaves the candidate inactive. See [troubleshooting](docs/Troubleshooting.md) for missing tools and failed checks.
 
-Replace the example below with the path to your **existing** OpenBLAS library:
+## Silicon results
 
-```sh
-export QE_BLAS_LIBRARY="/absolute/path/to/libopenblas.dylib"
-qe-apple-silicon-build doctor
-qe-apple-silicon-build install --profile core --jobs 2 --activate
-```
+How do you tell whether a new build gives the right answer? One check compares the force on a displaced atom with the slope of its total energy. Another asks whether repeating the same calculation through a different workflow changes any of the 1,608 band energies.
 
-`doctor` checks prerequisites without changing them. The build uses a new directory, records its dependencies, and runs the complete core qualification before selecting the new version. A failed check leaves the candidate inactive. Existing QE installations are preserved.
+These are **saved QE 7.5 calculations on one Apple M4 Mac mini**. The band study used a larger Davidson workspace after an earlier solve reported an unconverged eigenvalue. The [study settings](validation/README.md) explain how this differs from the RC1 quick start.
 
-### 3. Use the qualified installation
+### Band structure and orbital character
 
-```sh
-export QE_BIN_PATH="$HOME/.local/share/qe/current/bin"
-qe-apple-silicon-build smoke --qe-bin "$QE_BIN_PATH" --ranks 2
-```
+Silicon has a **0.572 eV indirect gap along the sampled path** in this calculation. The valence maximum lies at Γ. The lowest conduction state sampled here is 85% of the way from Γ to X. The orange markers show both extrema.
 
-A successful smoke check reports `PASS` and the evidence directory. For a first complete example, follow the [silicon workflow guide](docs/Workflow_Basics.md). Run `qe-apple-silicon-build help` to see all commands.
+![Eight calculated bands along the silicon symmetry path, with a shared energy axis for the total density of states and silicon s and p orbital projections.](validation/figures/silicon.png)
 
-To keep the manager on your PATH in future terminals, add `export PATH="$HOME/.local/bin:$PATH"` to your shell configuration. Custom prefixes, offline installation, checksums, and updates are covered in the [installation guide](docs/INSTALL.md).
+The bands follow 201 points along a symmetry path. The density of states uses a separate uniform mesh. [How the spectra were calculated](validation/silicon.md)
 
-## What is checked?
+### Convergence of the energy and the gap
 
-The recommended **core profile** covers SCF, bands, uniform NSCF, DOS, projected DOS, charge density, and phonon processing. It also requires actual MPI runs with 1, 2, and 4 ranks and three repeated calculations. PW/PH use the requested pipeline ranks; postprocessors use one managed MPI rank in this tested profile.
+Changing the cutoffs and mesh from 50/400 Ry and 12³ to 80/800 Ry and 16³ shifts the energy by **0.3713 meV/atom** and the sampled gap by **0.0428 meV** in magnitude. The gap reaches the chosen tolerance on a coarser mesh than the total energy.
 
-The October 15 device study recorded **21 core checks**, **62 convergence checks**, and **11 force/stress consistency checks** passing. The broader upstream catalog recorded **33 passed, 17 blocked, and one failed**. The methane Lanczos response produced NaN, so its dependent spectrum was blocked. These are dated results for specific inputs and one device, not a guarantee for every material or QE option. The CI badge checks the tooling; it does not certify physical accuracy.
+![Six panels show energy and path gap differences as the two cutoffs and the sampling mesh are varied. Insets resolve the finer meshes.](validation/figures/convergence.png)
 
-Read [validation status and known limits](docs/VALIDATION.md) before using an advanced module or starting production science.
+[Inspect the 20 calculation settings and the reference checks](validation/convergence.md)
 
-## Your results stay separate
+### Does the energy slope reproduce the force?
 
-New runs default to `~/.local/state/qe/runs/`. Each has its own inputs, commands, logs, numerical assertions, and report. You can select a **new external directory** with `--out-dir`; an existing directory is refused. Failed attempts are retained, and MPI failures are never silently replaced with serial execution.
+Displacing one silicon atom gives a nonzero restoring force. At two step sizes, the central differences agree with the calculated force to within **0.0000024 Ry/bohr**. A separate change of volume checks the scalar pressure.
 
-```sh
-qe-apple-silicon-build status /path/to/your/run
-```
+![Energy changes under a small displacement and an isotropic expansion. The lower panels compare numerical derivatives with the reported force and pressure.](validation/figures/forces.png)
 
-Builds, convergence studies, and retained wavefunctions can use several additional GiB. See [files and recovery](docs/INSTALL.md#files-and-recovery) for what is stored and how updates work.
+[Check the derivatives and the effect of printed precision](validation/forces.md)
 
-## Contributing
+### Manual and scripted calculations
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development checks and evidence requirements. The [changelog](CHANGELOG.md) describes the curl migration. Detailed audits and historical plans are available from the [documentation index](docs/README.md).
+An older comparison found different densities of states. The archived projection logs show that the two calculations sampled different sets of k points. In the matched calculations, manual commands and the PWscf ToolKit (PWTK) reproduce the same DOS at all **1,751 energy points**. The lower panels show the difference without fitted rescaling.
 
-The installer and project tooling use the [MIT license](LICENSE). Quantum ESPRESSO and bundled upstream reference material retain their own licenses; see the [reference fixture license](fixtures/upstream-qe75/pw_scf/UPSTREAM_LICENSE). This is a community project, independent of the Quantum ESPRESSO developers.
+![Archived silicon spectra disagree. Matched QE 7.5 spectra overlap and their pointwise residual vanishes at the saved precision.](validation/figures/comparison.png)
+
+[Inspect the discrepancy and repeat the comparisons](validation/workflows.md)
+
+### What was tested on the M4?
+
+Two isolated source builds on the same Mac each passed 21 core checks. The self-consistent calculation returned **−22.83927198 Ry/cell** at 1, 2 and 4 MPI ranks in each installation. Those runs test reproducibility. They do not measure parallel speedup.
+
+[Recreate the four figures](validation/README.md#replay-the-study) · [See the numerical limits](docs/VALIDATION.md) · [Inspect the MPI results](validation/data/ranks.tsv)
+
+## Project scope
+
+Shahriar Pollob developed this installation manager and the validation workflows for Apple Silicon. The [Quantum ESPRESSO project](https://www.quantum-espresso.org/) provides the electronic structure software. This community project is independent of its developers.
+
+[Command reference](docs/Command_Reference.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [MIT license for the tooling](LICENSE) · [Upstream fixture license](fixtures/upstream-qe75/pw_scf/UPSTREAM_LICENSE)

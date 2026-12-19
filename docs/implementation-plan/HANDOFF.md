@@ -4,7 +4,7 @@
 
 Proceed with implementation only after a subsequent instruction authorizes it. Until then, restrict work to maintaining this plan. Do not interpret examples of future commands, installation paths or deployment steps as current permission to execute them.
 
-The workspace is `/Users/pollob/QE_macos26`; the Git repository is its child `qe_macos15_build`. Audit baseline commit is `6d5171e02181a890a720edd6ba25d1bb06af65a0`. The adjacent `q-e-qe-7.5` is a local upstream source/build tree; do not modify or reuse its mutable build artifacts as an unrecorded source of release binaries. The previously tested installation is `/Users/pollob/opt/qe-7.5`. Paths and versions must be rechecked when work resumes.
+The workspace is `~/QE_macos26`; the Git repository is its child `qe_macos15_build`. Audit baseline commit is `6d5171e02181a890a720edd6ba25d1bb06af65a0`. The adjacent `q-e-qe-7.5` is a local upstream source/build tree; do not modify or reuse its mutable build artifacts as an unrecorded source of release binaries. The previously tested installation is `~/opt/qe-7.5`. Paths and versions must be rechecked when work resumes.
 
 At handoff creation, `docs/audit/` is existing untracked user-task work. Preserve it, including hashes and historical output. The new `docs/implementation-plan/` is also planning work, not a production fix. Do not run destructive cleanup or reset the checkout to make it look clean. Check the repository for updated project instructions before resuming.
 
@@ -30,7 +30,7 @@ At handoff creation, `docs/audit/` is existing untracked user-task work. Preserv
 
 The implementation sequence gives proposed code boundaries. Prefer a small importable validation library, thin existing CLI frontends, declarative case/profile manifests and ordinary tests. Do not build a service or scheduler unless an actual requirement demands it. Plotting must not be a prerequisite for parsing or numerical verdicts; presentation failures have separate status and cannot alter measured quantities.
 
-W02–W05 form shared infrastructure and should have a single integration owner. After W05, workflow repair W07/W08 and packaging/build work W09–W12 can be delegated with nonoverlapping file ownership. W06 can qualify either an identified usable existing suite or W10's staged suite; blocked MPI must not block its toolchain repair. A single manifest owner resolves shared schema changes. Rebase/reconcile changes before proving the combined revision; proof for separate branches is not proof for their integration. Hash all source/config files actually used, including new/untracked files and staged changes, as required by the protocol.
+W02-W05 form shared infrastructure and should have a single integration owner. After W05, workflow repair W07/W08 and packaging/build work W09-W12 can be delegated with nonoverlapping file ownership. W06 can qualify either an identified usable existing suite or W10's staged suite; blocked MPI must not block its toolchain repair. A single manifest owner resolves shared schema changes. Rebase/reconcile changes before proving the combined revision; proof for separate branches is not proof for their integration. Hash all source/config files actually used, including new/untracked files and staged changes, as required by the protocol.
 
 **Rules that prevent regressions**
 

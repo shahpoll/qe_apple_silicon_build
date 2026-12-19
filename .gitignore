@@ -25,3 +25,11 @@ tmp_*/
 *.save/
 *.xml
 *.cube
+
+# Local figure replay
+/build/
+/.venv/
+/.matplotlib/
+
+# Compact numerical exports are inputs to the replay
+!validation/data/pwtk-*.tsv

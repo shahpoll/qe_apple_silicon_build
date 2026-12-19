@@ -1,44 +1,40 @@
 # Validation status and known limits
 
-**Status:** core workflow validated on one recorded device; broader scientific qualification is incomplete. The public manager is a preview.
+The [RC1 preview](https://github.com/shahpoll/qe_apple_silicon_build/releases/tag/v2.0.0-rc.1) builds Quantum ESPRESSO 7.5 from source. The core numerical checks passed on a prepared Apple M4 Mac mini with 16 GiB of memory, macOS 26.3 and OpenBLAS. Other machines and toolchains require their own checks.
 
-## Recorded device study
+[Silicon figures and data](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/validation/README.md) · [Run the public workflow](Workflow_Basics.md) · [Check a failure](Troubleshooting.md)
 
-These results are from **15 October 2026**, not a fresh test of every later OS or toolchain. The device was an Apple M4 with 16 GiB RAM, native arm64 macOS 26.3 (25D125), GCC/gfortran 15.2, OpenMPI 5.0.8, and CMake 4.1.2. The recommended numerical backend was an explicitly selected OpenBLAS library.
+## What the core checks establish
 
-| Check | Recorded outcome | Scope |
+| Measurement | Observed result | Scope |
 |---|---|---|
-| Clean source build | 107 generated executables | Presence and dependency inventory |
-| Core campaign | 21 passed | Silicon workflow, upstream SCF seed, actual MPI ranks 1/2/4, three repeats |
-| Convergence study | 62 passed | Declared cutoff/density/mesh study and stronger repeated references |
-| Force/stress consistency | 11 passed | Nonzero displacement and two finite-difference step sizes |
-| Manual/PWTK comparison | Four gates passed | Same canonical inputs and raw grids, without fitted normalization |
-| Selected upstream catalog | 33 passed, 17 blocked, one failed | Finite module-specific references; incomplete coverage |
+| Build inventory | 107 programs produced | The executable count alone says nothing about numerical accuracy. |
+| Core calculation suite | 21 checks passed | Silicon, upstream SCF reference, 1, 2 and 4 MPI ranks, three repeats |
+| Silicon SCF | −22.83927198 Ry per two-atom cell | Smeared SCF reference with a Fermi energy of 6.4346 eV |
+| Manual and PWTK workflows | Four comparisons passed | Settings, bands, DOS and projected DOS, without fitted rescaling |
+| Displaced atom and cell volume | 11 checks passed | Nine energy samples, a force comparison and an isotropic pressure comparison |
+| Cutoffs and mesh | 0.3713 meV/atom difference | 50/400 Ry on 12³ versus 80/800 Ry on 16³ |
 
-The silicon regression gave −22.83927198 Ry/cell and an SCF Fermi energy of 6.4346 eV. The 50/400 Ry, 12³ candidate differed from the 80/800 Ry, 16³ reference by 0.3713 meV/atom, within its predeclared 1 meV/atom budget. These values are reproducibility checks for that fixture. They are not universal cutoff recommendations or experimental validation.
+The original device environment used GCC and gfortran 15.2, Open MPI 5.0.8 and CMake 4.1.2. Electronic and phonon solvers used the requested ranks. The supported postprocessors ran on one managed MPI rank. The [device record](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/docs/implementation-status-2026-10-15.md) identifies the individual campaigns.
 
-PW and PH use the requested pipeline ranks. Postprocessors use **one managed MPI rank** in the tested core profile. Other layouts require their own qualification. Path-sampled Kohn–Sham gaps are labeled accordingly; they are not measured fundamental gaps.
+## Reading the band results
 
-## Open issues
+The original RC1 checks accepted a completed band calculation with a `c_bands` warning. The same warning appears in all 20 bands steps of the original OpenBLAS convergence scan. Its recorded count of 62 passing checks describes that validator. Treat the band values from those runs as provisional. In a new calculation inspect the final diagonalization messages before quoting a gap.
 
-- **Methane Lanczos:** the fresh build printed NaN in a response component. Its case failed and the dependent spectrum was blocked. The older staged build passed the fixture; that pass does not qualify the new binary.
-- **Missing exact references:** several USPP/PAW/metal and dependent response cases require historical pseudopotentials with exact benchmark hashes. Current files with the same names were not substituted. Davidson reference qualification is also blocked by missing exact files.
-- **Execution-layout sensitivity:** two-rank BANDS raised a severe floating-point flag. The managed one-rank postprocessing profile passed; the two-rank layout remains unqualified.
-- **Backend comparison:** raw acoustic-mode differences exceeded the fixed 0.01 cm⁻¹ budget. A separate comparison of explicitly ASR-corrected Gamma modes passed that same budget. The raw comparison remains failed.
-- **Advanced scope:** CP trajectory references do not establish timestep or energy-drift convergence. Full Wannier90 integration, arbitrary materials/options, and comprehensive independent review remain unfinished.
+The [illustrated study](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/validation/README.md) uses separate QE 7.5 runs with a larger Davidson workspace for the bands step. The repeat finishes without those band warnings. It uses XML eigenvalues for the gap comparisons. The two isolated builds in that study share a single physical Mac. Their agreement establishes reproducibility on the tested setup.
 
-An earlier convergence report accepted outputs before the severe-IEEE policy was enforced. Reinspection rejected 60 flagged execution cases and blocked their agreement gates. A separate strict OpenBLAS rerun passed all 62 cases with unchanged numerical budgets. The older report is retained as superseded evidence.
+## What remains unresolved
 
-## How to interpret a result
+* **Portability.** In a separate [hosted development test](https://github.com/shahpoll/qe_apple_silicon_build/actions/runs/49106822455), macOS 15 and 26 runners both compiled QE. The upstream silicon check reported invalid-operation and division-by-zero flags. Both candidates failed numerical qualification before the separate smoke test. The cause remains open. This test does not describe a fresh RC1 installation.
+* **Advanced calculations.** The selected upstream catalog on one fresh build recorded 33 passes, 17 blocked cases and one failure. The methane Lanczos response contained NaN, blocking its spectrum. Other failures to qualify include missing exact pseudopotentials for several USPP, PAW, metal and response references. A matching filename alone cannot establish identity.
+* **Parallel layout.** A two-rank BANDS postprocessing run raised a severe floating-point flag. The successful one-rank profile does not extend to that layout.
+* **Backend comparison.** The raw acoustic frequencies exceeded the fixed 0.01 cm⁻¹ tolerance. A separate comparison of Γ modes with the acoustic sum rule applied passed. The original failure stands.
+* **Model scope.** The trajectory examples do not establish timestep or energy-drift convergence. General Wannier90 integration, wider material coverage and independent device testing remain open.
 
-A build proves that programs were produced. A launch proves they started. A completed calculation, converged calculation, reference agreement, and adequacy for a scientific question are additional claims with separate checks. Successful plotting is not numerical qualification.
+An older convergence study also failed reinspection for severe IEEE flags in 60 execution cases. The OpenBLAS repeat addressed that particular failure. The band warning above is a separate issue.
 
-Every campaign freezes its expected cases and records actual ranks, finite metrics, tolerances, inputs, command identity, and raw output. Missing prerequisites or failed parents remain blocked. A serial retry cannot satisfy an MPI requirement, and a failed tolerance is not widened to obtain a pass.
+## Inspect your own installation
 
-The GitHub **Checks** workflow tests the installer, parsers, paths, and failure handling. It does not build a complete QE suite or establish physical correctness. Full device numerical CI is a separate manual workflow requiring prepared hardware and tools.
+Each run keeps its inputs, executable identity, command, outputs and assertions in `~/.local/state/qe/runs/` or a new external directory. The [command reference](Command_Reference.md) explains `status`. A passing GitHub tooling test exercises the installer and validators. Successful installation on a particular Mac requires a local build and calculation.
 
-## Evidence and historical records
-
-New users get their own evidence under `~/.local/state/qe/runs/` or an explicit fresh `--out-dir`. Raw October build/calculation logs and source snapshots are retained separately on the maintainer's device; they are **not included in the manager download**. The [dated implementation record](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/docs/implementation-status-2026-10-15.md) lists the local evidence names. Maintainer-only historical plans are linked from the [documentation index](README.md).
-
-Before production science, choose the model and observables, then converge the relevant cutoffs, sampling, empty bands, smearing, broadening, or dynamics settings. A passing silicon example does not make a different material or feature combination qualified.
+The stored numerical tables support the comparisons shown in the study. Complete host logs and wavefunctions are outside the manager package. Before using a different material, choose the target observable and test its sensitivity to cutoffs, sampling, empty bands, broadening and any model-specific parameters.

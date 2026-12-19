@@ -1,4 +1,4 @@
-# Quantum ESPRESSO on Apple Silicon — Minimal Guide (M4 / macOS 15.3)
+# Quantum ESPRESSO on Apple Silicon - Minimal Guide (M4 / macOS 15.3)
 1. Install the toolchain: `brew bundle`.
 2. Fetch QE sources: `scripts/setup/fetch_qe.sh qe-7.4.1` (populates `artifacts/q-e-qe-7.4.1/`).
 3. Configure the Accelerate build (preferred on macOS):

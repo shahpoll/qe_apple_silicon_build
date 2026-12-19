@@ -1,17 +1,9 @@
 #!/usr/bin/env python3
-"""Write band-gap summary for the PWTK silicon workflow."""
-
-import pathlib
+"""Analyze an external pwtk dataset with the standard QE helper."""
+from pathlib import Path
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parents[4]
-COMMON_SCRIPTS = ROOT / "cases" / "common" / "scripts"
-if str(COMMON_SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(COMMON_SCRIPTS))
-
-import analyze_si_bandgap  # type: ignore  # pylint: disable=import-error
-
-BASE_DIR = pathlib.Path(__file__).resolve().parents[1]
-
 if __name__ == "__main__":
-    analyze_si_bandgap.main(BASE_DIR)
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from analysis_cli import analyze
+    analyze("pwtk", "analyze_si_bandgap")

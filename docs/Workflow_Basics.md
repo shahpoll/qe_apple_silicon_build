@@ -1,13 +1,109 @@
-# Curl build and validation workflow
+# Run a silicon calculation with RC1
 
-Use the curl installation instructions in the repository README. Existing native tools are required; the installer never invokes Homebrew or modifies shared dependency installations.
+For a quick look at the results, open the [archived validation figures and tables](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/validation/README.md). Viewing those figures or redrawing them from saved values requires no QE calculation.
 
-1. Build into a dedicated versioned prefix with `install --backend openblas --blas-library /absolute/path/libopenblas.dylib --install-prefix /absolute/path/qe --jobs 2`. Retain the complete build output and its inactive candidate path.
-2. Run `check --qe-bin /absolute/path/candidate/bin --out-dir /absolute/path/new-check` in an environment permitting local MPI. Actual ranks 1/2/4 and three repeats are required. A serial diagnostic cannot substitute for an MPI case.
-3. For the reference silicon dataset, run `workflow --qe-bin ... --out-dir /absolute/path/new-manual`. It writes identified data and logs under that owned run directory. Do not run postprocessors in the bundled example directories or copy old results into a new run.
-4. For PWTK, use the same workflow command with `--engine pwtk --pwtk /absolute/path/pwtk --tclsh /absolute/path/tclsh8.6`. Compare the two new run directories using `cases/common/scripts/compare_si_runs.py` and a new comparison output directory.
-5. Optional plots accept `--base /absolute/path/new-run`; choose a Python environment already containing NumPy/Matplotlib. Plotting errors do not change scientific verdicts.
-6. Run observable-specific convergence with a stated error budget before production science. Cutoffs, mesh, smearing, bands, functional, geometry, and UPF changes are explicit variants. Keep failed studies and original tolerances.
-7. Numerical activation requires matching release and qualification scope. Leave incomplete workstation candidates inactive. Use `status` to inspect an interrupted run and preserve its evidence before a new attempt.
+The commands below run **new electronic-structure calculations** on your Mac. They use the [RC1 manager and selected QE 7.5 suite](INSTALL.md#select-qe-in-a-new-terminal). The smoke test runs a single silicon calculation. The full example starts from a fresh charge density and computes bands, spectra and phonons.
 
-On failure, inspect the typed reason in the case's `failure.json`, its exact input, command, reference identity, stdout/stderr, and parent hashes. Diagnose before a new attempt. Every new attempt uses a new directory. Unknown or missing quantities remain unknown; no automatic normalization, serial fallback, or tolerance relaxation is permitted.
+## 1. Select the suite and start a fresh run
+
+Use the same terminal throughout. If you selected a particular `QE_PYTHON` during installation, restore it first. For a custom installation, replace the manager and suite paths with the ones you chose.
+
+```sh
+manager="$HOME/.local/bin/qe-apple-silicon-build"
+unset QE_PW_BIN QE_BIN_PATH
+suite="$HOME/.local/share/qe/current/bin"
+runs=$(mktemp -d "$HOME/qe-silicon.XXXXXXXX")
+printf 'Run directory  %s\n' "$runs"
+```
+
+Keep the printed path. Each calculation creates a new subdirectory there. Stop if creating the parent directory failed. To test an inactive candidate, set `suite` to that candidate's exact `bin` directory before continuing.
+
+```sh
+"$manager" smoke --qe-bin "$suite" --ranks 2 --out-dir "$runs/smoke"
+"$manager" status "$runs/smoke"
+```
+
+Look for `PASS` and `"complete": true`. The manager checks the observed MPI rank count, electron count, total energy and Fermi energy against the silicon reference. Open `smoke/summary.json` for the measured values and tolerances. If a command fails, [inspect its record](#inspect-a-failed-run) before continuing.
+
+## 2. Calculate bands, spectra and phonons
+
+```sh
+"$manager" workflow --engine manual --qe-bin "$suite" \
+  --ranks 2 --out-dir "$runs/manual"
+"$manager" status "$runs/manual"
+```
+
+Here `manual` means the manager calls QE directly. The example runs 12 stages. The electronic and phonon solvers use the two requested MPI ranks. The postprocessors use one managed rank each.
+
+| Calculation | What to inspect in `manual/` |
+|---|---|
+| Self-consistent field (SCF) on an 8 × 8 × 8 grid | `cases/pw_scf/` records the starting electronic density calculation. |
+| Bands along a high-symmetry path | `data/silicon.bands.dat.gnu` contains the energies along that path. |
+| A uniform 12 × 12 × 12 non-self-consistent calculation with 36 bands | `data/silicon.dos` and `data/silicon.pdos_tot` give the total and projected densities of states. |
+| Charge density | `data/silicon_rho.cube` is the exported grid. The integrated charge check targets eight electrons per cell. |
+| Separate fixed-occupation SCF, phonons and force constants | `cases/ph_gamma/`, `cases/ph_grid/`, `cases/q2r_ifc/` and `cases/matdyn_gamma/` record the vibrational calculations. |
+
+The band path samples selected directions. The density of states counts states across the Brillouin zone, so the workflow uses a uniform grid for the spectra. The SCF and DOS Fermi energies use different sampling and have separate references. A band gap read from the path can miss extrema elsewhere in the Brillouin zone.
+
+### Plot your completed run
+
+The optional plotting scripts read the verified dataset under `manual/data/` and write images under `manual/plots/`. Use a Python environment with NumPy and Matplotlib. These commands assume the default RC1 manager location.
+
+```sh
+plots="$HOME/.local/share/qe-manager/current/cases/common/scripts"
+"${QE_PYTHON:-python3}" "$plots/plot_si_bands.py" --base "$runs/manual"
+"${QE_PYTHON:-python3}" "$plots/plot_si_dos.py" --base "$runs/manual"
+"${QE_PYTHON:-python3}" "$plots/plot_si_pdos.py" --base "$runs/manual"
+```
+
+Always pass the completed run directory as `--base`. Check plot titles for directory names before sharing. For the separate, archived convergence and force results, use the [validation examples](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/validation/README.md).
+
+## 3. Compare an optional PWTK run
+
+If you have PWTK and a compatible Tcl interpreter, replace the two example paths below. Use the same QE suite and rank count as in step 2. The PWTK script drives the first six stages through projected DOS. The remaining stages use direct QE calls.
+
+```sh
+pwtk="/path/to/pwtk-3.2/pwtk"
+tcl="/path/to/tclsh8.6"
+"$manager" workflow --engine pwtk --qe-bin "$suite" --ranks 2 \
+  --pwtk "$pwtk" --tclsh "$tcl" --out-dir "$runs/pwtk"
+"$manager" status "$runs/pwtk"
+```
+
+Once both runs pass, compare their two distinct output directories.
+
+```sh
+"$manager" compare --manual "$runs/manual" --pwtk "$runs/pwtk" \
+  --out-dir "$runs/comparison"
+"$manager" status "$runs/comparison"
+```
+
+RC1 checks the dataset hashes and recorded settings, then compares the exported band, DOS and projected DOS tables. Check the engine labels in each `dataset.json` and inspect the launch records to confirm that the two runs used the intended executables. Agreement tests consistency between workflows that share the same underlying QE programs.
+
+## 4. Test numerical sensitivity
+
+These optional commands each start a separate study and require additional time and storage. Run either one after the smoke test.
+
+**Force and pressure.** Compare the force on a displaced silicon atom with central differences of the total energy at steps of 0.002 and 0.001 bohr. A second check compares the pressure with energy differences under isotropic strain. Inspect `physical/physical-contract.json` and `physical/summary.json`.
+
+```sh
+"$manager" physical --qe-bin "$suite" --ranks 2 --out-dir "$runs/physical"
+"$manager" status "$runs/physical"
+```
+
+**Convergence.** Compare 50 Ry for wavefunctions, 400 Ry for the density and a 12 × 12 × 12 mesh with a reference at 80 Ry, 800 Ry and 16 × 16 × 16. The full study includes 20 sets of SCF, bands and postprocessing calculations. Its limits are 1 meV per atom in total energy and 1 meV in the sampled gap.
+
+```sh
+"$manager" convergence --qe-bin "$suite" --ranks 2 \
+  --candidate 50,400,12 --energy-target-mev-atom 1 --gap-target-mev 1 \
+  --out-dir "$runs/convergence"
+"$manager" status "$runs/convergence"
+```
+
+Read `convergence-contract.json` for settings and `convergence-results.json` for measurements. RC1 derives the sampled gap from the exported band table. Its printed precision can hide small differences. Choose convergence tests and tolerances for the material and observable you intend to study.
+
+## Inspect a failed run
+
+Read the first failed case in `VALIDATION_REPORT.md`. Check its `cases/<case>/attempt-001/` directory for `failure.json`, the input and the standard output and error logs. Later cases may be blocked because that step failed. See [troubleshooting](Troubleshooting.md) for the next check.
+
+Keep the entire run directory, including the `work/` directory and case records. A new attempt needs a fresh output directory. To review an existing run later, use `status` with its full path. This reads the saved evidence without launching QE.

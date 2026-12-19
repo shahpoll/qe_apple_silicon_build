@@ -1,4 +1,4 @@
-# Thread 7 — Mac mini M4 build attempt (negative result if failed)
+# Thread 7 - Mac mini M4 build attempt (negative result if failed)
 
 **BLAS/LAPACK chosen:** Accelerate+veclibfort (fallback Attempt A uses OpenBLAS)
 **MPI:** Homebrew OpenMPI
@@ -11,7 +11,7 @@ open-mpi 5.0.8
 openblas 0.3.30
 veclibfort 0.4.3
 
-## Attempt A — CMake + OpenBLAS
+## Attempt A - CMake + OpenBLAS
 ```
 === Attempt A: configure ===
 -- The Fortran compiler identification is GNU 15.2.0
@@ -41,7 +41,7 @@ veclibfort 0.4.3
 -- MPI settings used by CTest
      MPIEXEC_EXECUTABLE : /opt/homebrew/bin/mpiexec
      MPIEXEC_NUMPROC_FLAG : -n
-     MPIEXEC_PREFLAGS : 
+     MPIEXEC_PREFLAGS :
    Tests run as : /opt/homebrew/bin/mpiexec -n <NUM_PROCS>  <EXECUTABLE>
 -- Found Git: /opt/homebrew/bin/git (found suitable version "2.50.1", minimum required is "2.13")
 -- Source files are cloned from a git repository.
@@ -55,23 +55,23 @@ veclibfort 0.4.3
 -- Looking for Fortran zhpev - found
 -- Installing Wannier90 via submodule
 Submodule 'external/wannier90' (https://github.com/wannier-developers/wannier90.git) registered for path 'external/wannier90'
-Cloning into '/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/external/wannier90'...
+Cloning into '~/qe_macm4_build/artifacts/q-e-qe-7.4.1/external/wannier90'...
 From https://github.com/wannier-developers/wannier90
  * branch            1d6b187374a2d50b509e5e79e2cab01a79ff7ce1 -> FETCH_HEAD
 Submodule path 'external/wannier90': checked out '1d6b187374a2d50b509e5e79e2cab01a79ff7ce1'
 -- Installing MBD via submodule
 Submodule 'external/mbd' (https://github.com/libmbd/libmbd.git) registered for path 'external/mbd'
-Cloning into '/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/external/mbd'...
+Cloning into '~/qe_macm4_build/artifacts/q-e-qe-7.4.1/external/mbd'...
 Submodule path 'external/mbd': checked out '89a3cc199c0a200c9f0f688c3229ef6b9a8d63bd'
 -- Found Git: /opt/homebrew/bin/git (found version "2.50.1")
 -- Setting version tag to 0.13.0-2-g89a3cc1 from Git
 -- Installing DeviceXlib via submodule
 Submodule 'external/devxlib' (https://gitlab.com/max-centre/components/devicexlib.git) registered for path 'external/devxlib'
-Cloning into '/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/external/devxlib'...
+Cloning into '~/qe_macm4_build/artifacts/q-e-qe-7.4.1/external/devxlib'...
 From https://gitlab.com/max-centre/components/devicexlib
  * branch            a6b89ef77b1ceda48e967921f1f5488d2df9226d -> FETCH_HEAD
 Submodule path 'external/devxlib': checked out 'a6b89ef77b1ceda48e967921f1f5488d2df9226d'
--- Could NOT find VendorFFTW (missing: VendorFFTW_LIBRARIES VendorFFTW_INCLUDE_DIRS VendorFFTW_ID) 
+-- Could NOT find VendorFFTW (missing: VendorFFTW_LIBRARIES VendorFFTW_INCLUDE_DIRS VendorFFTW_ID)
 -- Found PkgConfig: /opt/homebrew/bin/pkg-config (found version "2.5.1")
 ...
       |                                                                           1
@@ -116,49 +116,89 @@ ld: warning: ignoring duplicate libraries: '../lib/libqe_modules.a'
 [100%] Built target pw
 ```
 
-## Attempt B — configure + Accelerate
+## Attempt B - configure + Accelerate
 ```
 === Attempt B: configure ===
--n directory LAXlib : ok
--n directory FFTXlib/src : ok
--n directory UtilXlib : ok
--n directory dft-d3 : ok
--n directory KS_Solvers/Davidson : ok
--n directory KS_Solvers/Davidson_RCI : ok
--n directory KS_Solvers/CG : ok
--n directory KS_Solvers/PPCG : ok
--n directory KS_Solvers/ParO : ok
--n directory KS_Solvers/DENSE : ok
--n directory KS_Solvers/RMM : ok
--n directory upflib : ok
--n directory XClib : ok
--n directory Modules : ok
--n directory LR_Modules : ok
--n directory PW/src : ok
--n directory CPV/src : ok
--n directory PW/tools : ok
--n directory PP/src : ok
--n directory PWCOND/src : ok
--n directory PHonon/Gamma : ok
--n directory PHonon/PH : ok
--n directory PHonon/FD : ok
--n directory HP/src : ok
--n directory atomic/src : ok
--n directory EPW/src : ok
--n directory EPW/ZG/src : ok
--n directory XSpectra/src : ok
--n directory NEB/src : ok
--n directory TDDFPT/src : ok
--n directory GWW/pw4gww : ok
--n directory GWW/gww : ok
--n directory GWW/head : ok
--n directory GWW/bse : ok
--n directory GWW/simple : ok
--n directory GWW/simple_bse : ok
--n directory GWW/simple_ip : ok
--n directory QEHeat/src : ok
--n directory KCW/src : ok
--n directory KCW/PP : ok
+-n
+directory LAXlib : ok
+-n
+directory FFTXlib/src : ok
+-n
+directory UtilXlib : ok
+-n
+directory dft-d3 : ok
+-n
+directory KS_Solvers/Davidson : ok
+-n
+directory KS_Solvers/Davidson_RCI : ok
+-n
+directory KS_Solvers/CG : ok
+-n
+directory KS_Solvers/PPCG : ok
+-n
+directory KS_Solvers/ParO : ok
+-n
+directory KS_Solvers/DENSE : ok
+-n
+directory KS_Solvers/RMM : ok
+-n
+directory upflib : ok
+-n
+directory XClib : ok
+-n
+directory Modules : ok
+-n
+directory LR_Modules : ok
+-n
+directory PW/src : ok
+-n
+directory CPV/src : ok
+-n
+directory PW/tools : ok
+-n
+directory PP/src : ok
+-n
+directory PWCOND/src : ok
+-n
+directory PHonon/Gamma : ok
+-n
+directory PHonon/PH : ok
+-n
+directory PHonon/FD : ok
+-n
+directory HP/src : ok
+-n
+directory atomic/src : ok
+-n
+directory EPW/src : ok
+-n
+directory EPW/ZG/src : ok
+-n
+directory XSpectra/src : ok
+-n
+directory NEB/src : ok
+-n
+directory TDDFPT/src : ok
+-n
+directory GWW/pw4gww : ok
+-n
+directory GWW/gww : ok
+-n
+directory GWW/head : ok
+-n
+directory GWW/bse : ok
+-n
+directory GWW/simple : ok
+-n
+directory GWW/simple_bse : ok
+-n
+directory GWW/simple_ip : ok
+-n
+directory QEHeat/src : ok
+-n
+directory KCW/src : ok
+-n
+directory KCW/PP : ok
 
 all dependencies updated successfully
 checking build system type... aarch64-apple-darwin24.3.0
@@ -168,7 +208,7 @@ checking setting ARFLAGS... ... ruv
 checking for gfortran... gfortran
 checking whether the Fortran compiler works... yes
 checking for Fortran compiler default output file name... a.out
-checking for suffix of executables... 
+checking for suffix of executables...
 checking whether we are cross compiling... no
 checking for suffix of object files... o
 checking whether we are using the GNU Fortran compiler... yes
@@ -211,10 +251,10 @@ a - ylmr2.o
 a - ylmr2_gpu.o
 a - dom.o
 a - wxml.o
-ranlib -c libupf.a    
+ranlib -c libupf.a
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
-gfortran -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include   -c mbd.F90
+gfortran -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include   -c mbd.F90
 mpif90 -g -o virtual_v2.x virtual_v2.o atom.o atomic_number.o dylmr2.o gth.o paw_variables.o pseudo_types.o radial_grids.o read_cpmd.o read_fhi.o read_ncpp.o read_ps.o read_psml.o read_upf_new.o read_upf_v1.o read_uspp.o spinor.o sph_ind.o sph_bes.o splinelib.o simpsn.o upf_auxtools.o upf_const.o upf_error.o upf_invmat.o upf_io.o upf_ions.o upf_kinds.o upf_params.o upf_parallel_include.o upf_spinorb.o upf_to_internal.o upf_utils.o uspp.o uspp_param.o write_upf_new.o xmltools.o ylmr2.o ylmr2_gpu.o dom.o wxml.o -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
 ar -r libmbd.a mbd.o mbd_constants.o mbd_coulomb.o mbd_damping.o mbd_defaults.o mbd_density.o mbd_dipole.o mbd_formulas.o mbd_geom.o mbd_gradients.o mbd_hamiltonian.o mbd_lapack.o mbd_linalg.o mbd_matrix.o mbd_methods.o mbd_rpa.o mbd_scs.o mbd_ts.o mbd_utils.o mbd_version.o mbd_vdw_param.o
@@ -227,7 +267,7 @@ Attempt A (tail):
 [ 91%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/mix_rho.f90.o
 [ 94%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/weights.f90.o
 [ 94%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/gcscf_input.f90.o
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/vhpsi_gpu.f90:159:22:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/vhpsi_gpu.f90:159:22:
 
   153 |                       vns_d(1,1,na), ldimax, &
       |                      2
@@ -235,7 +275,7 @@ Attempt A (tail):
   159 |                       wfcU(1,offsetU(na)+1), 2*ldap, rtemp_d, ldimaxt, &
       |                      1
 Warning: Type mismatch between actual argument at (1) and actual argument at (2) (COMPLEX(8)/REAL(8)).
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/vhpsi_gpu.f90:160:30:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/vhpsi_gpu.f90:160:30:
 
   154 |                       proj_r(offsetU(na)+1,1), nwfcU, 0.0_dp, rtemp_d, ldimaxt )
       |                                                              2
@@ -243,7 +283,7 @@ Warning: Type mismatch between actual argument at (1) and actual argument at (2)
   160 |                       1.0_dp, hpsi, 2*ldap )
       |                              1
 Warning: Type mismatch between actual argument at (1) and actual argument at (2) (COMPLEX(8)/REAL(8)).
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/vhpsi.f90:382:28:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/vhpsi.f90:382:28:
 
   379 |                             rvaux,ldimx, projauxr,ldimx, 0.0_dp, rtemp, ldimx)
       |                            2
@@ -251,7 +291,7 @@ Warning: Type mismatch between actual argument at (1) and actual argument at (2)
   382 |                             wfcUaux, 2*np, rtemp, ldimx, &
       |                            1
 Warning: Type mismatch between actual argument at (1) and actual argument at (2) (COMPLEX(8)/REAL(8)).
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/vhpsi.f90:383:36:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/vhpsi.f90:383:36:
 
   379 |                             rvaux,ldimx, projauxr,ldimx, 0.0_dp, rtemp, ldimx)
       |                                                                 2
@@ -262,7 +302,7 @@ Warning: Type mismatch between actual argument at (1) and actual argument at (2)
 [ 94%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/v_of_rho.f90.o
 [ 94%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/sum_band.f90.o
 [ 94%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/scissor.f90.o
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/force_hub.f90:2520:20:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/force_hub.f90:2520:20:
 
  2413 |       CALL MYDGEMM( 'T','N',ldim, nbnd, 2*npw, 2.0_DP, dwfc, 2*npwx, spsi, &
       |                                                       2
@@ -270,7 +310,7 @@ Warning: Type mismatch between actual argument at (1) and actual argument at (2)
  2520 |                     wfatdbeta, nwfcU, betapsi(1,nb_s), nh(nt), 1.0_dp, &
       |                    1
 Warning: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(8)/COMPLEX(8)).
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/force_hub.f90:2520:38:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/force_hub.f90:2520:38:
 
  2413 |       CALL MYDGEMM( 'T','N',ldim, nbnd, 2*npw, 2.0_DP, dwfc, 2*npwx, spsi, &
       |                                                                     2
@@ -299,15 +339,15 @@ Warning: Type mismatch between actual argument at (1) and actual argument at (2)
 [100%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/s_1psi_gpu.f90.o
 [100%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/s_psi_acc.f90.o
 [100%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/hs_1psi_gpu.f90.o
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/s_psi_acc.f90:296:55:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/s_psi_acc.f90:296:55:
 
   281 |                                   qq_at(1,1,na), nhm, becpr(ofsbeta(na)+1,1),&
-      |                                  2                     
+      |                                  2
 ......
   296 |           CALL MYDGEMM( 'N', 'N', 2 * n, m, nkb, 1.D0, vkb, &
       |                                                       1
 Warning: Type mismatch between actual argument at (1) and actual argument at (2) (COMPLEX(8)/REAL(8)).
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/s_psi_acc.f90:297:39:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/s_psi_acc.f90:297:39:
 
   282 |                                   nkb, 0.0_dp, ps(ofsbeta(na)+1,1), nkb )
       |                                               2
@@ -315,7 +355,7 @@ Warning: Type mismatch between actual argument at (1) and actual argument at (2)
   297 |                2 * lda, ps, nkb, 1.D0, spsi, 2*lda )
       |                                       1
 Warning: Type mismatch between actual argument at (1) and actual argument at (2) (COMPLEX(8)/REAL(8)).
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/addusstress.f90:195:31:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/addusstress.f90:195:31:
 
   160 |                                qgm, 2*ngm_l, tbecsum, nij, 0.0_dp, aux2, 2*ngm_l )
       |                                             2
@@ -323,7 +363,7 @@ Warning: Type mismatch between actual argument at (1) and actual argument at (2)
   195 |                                aux2, 2*ngm_l, 0.0_dp, fac, 3 )
       |                               1
 Warning: Type mismatch between actual argument at (1) and actual argument at (2) (COMPLEX(8)/REAL(8)).
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/addusstress.f90:195:54:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/addusstress.f90:195:54:
 
   160 |                                qgm, 2*ngm_l, tbecsum, nij, 0.0_dp, aux2, 2*ngm_l )
       |                                                                   2
@@ -331,15 +371,15 @@ Warning: Type mismatch between actual argument at (1) and actual argument at (2)
   195 |                                aux2, 2*ngm_l, 0.0_dp, fac, 3 )
       |                                                      1
 Warning: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(8)/COMPLEX(8)).
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/s_psi.f90:228:53:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/s_psi.f90:228:53:
 
   217 |                                   qq_at(1,1,na), nhm, becp%r(ofsbeta(na)+1,1),&
-      |                                  2                   
+      |                                  2
 ......
   228 |           CALL DGEMM( 'N', 'N', 2 * n, m, nkb, 1.D0, vkb, &
       |                                                     1
 Warning: Type mismatch between actual argument at (1) and actual argument at (2) (COMPLEX(8)/REAL(8)).
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/s_psi.f90:229:39:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/s_psi.f90:229:39:
 
   218 |                                   nkb, 0.0_dp, ps(ofsbeta(na)+1,1), nkb )
       |                                               2
@@ -352,7 +392,7 @@ Warning: Type mismatch between actual argument at (1) and actual argument at (2)
 [100%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/init_run.f90.o
 [100%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/exx.f90.o
 [100%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/compute_becsum.f90.o
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/compute_becsum.f90:290:30:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/compute_becsum.f90:290:30:
 
   255 |                       1.0_dp, auxg1, nbnd_loc,    &
       |                              2
@@ -360,10 +400,10 @@ Warning: Type mismatch between actual argument at (1) and actual argument at (2)
   290 |                       1.0_dp, auxk1, 2*this_bgrp_nbnd, auxk2, 2*this_bgrp_nbnd, &
       |                              1
 Warning: Type mismatch between actual argument at (1) and actual argument at (2) (COMPLEX(8)/REAL(8)).
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/compute_becsum.f90:290:55:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/compute_becsum.f90:290:55:
 
   256 |                       auxg2, nbnd_loc, 0.0_dp, aux_gk, nhnt )
-      |                      2                                 
+      |                      2
 ......
   290 |                       1.0_dp, auxk1, 2*this_bgrp_nbnd, auxk2, 2*this_bgrp_nbnd, &
       |                                                       1
@@ -381,7 +421,7 @@ Warning: Type mismatch between actual argument at (1) and actual argument at (2)
 [100%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/pw2casino_write.f90.o
 [100%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/stress.f90.o
 [100%] Building Fortran object PW/CMakeFiles/qe_pw.dir/src/scale_h.f90.o
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/stress.f90:108:75:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/PW/src/stress.f90:108:75:
 
   108 |                          nspin, dfftp, g, alat, omega, sigmaxc, rho%kin_r )
       |                                                                           1
@@ -509,59 +549,59 @@ cc: error: no input files
 make[1]: *** [laxlib_param.fh] Error 1
 make: *** [libla] Error 1
 make: *** Waiting for unfinished jobs....
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_const.f90 -o upf_const.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c pseudo_types.f90 -o pseudo_types.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_invmat.f90 -o upf_invmat.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c paw_variables.f90 -o paw_variables.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c dylmr2.f90 -o dylmr2.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c splinelib.f90 -o splinelib.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c xmltools.f90 -o xmltools.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c spinor.f90 -o spinor.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c sph_ind.f90 -o sph_ind.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c simpsn.f90 -o simpsn.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c atomic_number.f90 -o atomic_number.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_error.f90 -o upf_error.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c radial_grids.f90 -o radial_grids.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c sph_bes.f90 -o sph_bes.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c ylmr2.f90 -o ylmr2.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c atom.f90 -o atom.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c uspp_param.f90 -o uspp_param.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c gth.f90 -o gth.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_cpmd.f90 -o read_cpmd.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_fhi.f90 -o read_fhi.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_ncpp.f90 -o read_ncpp.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_upf_v1.f90 -o read_upf_v1.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_uspp.f90 -o read_uspp.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_auxtools.f90 -o upf_auxtools.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_to_internal.f90 -o upf_to_internal.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c casino_pp.f90 -o casino_pp.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c atwfc_mod.f90 -o atwfc_mod.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c qrad_mod.f90 -o qrad_mod.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c rhoat_mod.f90 -o rhoat_mod.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c rhoc_mod.f90 -o rhoc_mod.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_spinorb.f90 -o upf_spinorb.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c init_us_0.f90 -o init_us_0.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c init_us_b0.f90 -o init_us_b0.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_ions.f90 -o upf_ions.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_psml.f90 -o read_psml.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_upf_new.f90 -o read_upf_new.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c write_upf_new.f90 -o write_upf_new.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c wxml.f90 -o wxml.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c uspp.f90 -o uspp.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c qvan2.f90 -o qvan2.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c dqvan2.f90 -o dqvan2.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c init_us_1.f90 -o init_us_1.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c beta_mod.f90 -o beta_mod.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c vloc_mod.f90 -o vloc_mod.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c gen_us_dj.f90 -o gen_us_dj.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c gen_us_dy.f90 -o gen_us_dy.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c init_us_2_acc.f90 -o init_us_2_acc.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c virtual_v2.f90 -o virtual_v2.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upfconv.f90 -o upfconv.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c casino2upf.f90 -o casino2upf.o
-gfortran -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include   -c mbd_methods.F90
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_ps.f90 -o read_ps.o
-ar ruv libupf.a atwfc_mod.o beta_mod.o qrad_mod.o rhoat_mod.o rhoc_mod.o vloc_mod.o qvan2.o dqvan2.o gen_us_dj.o gen_us_dy.o init_us_0.o init_us_b0.o init_us_1.o init_us_2_acc.o atom.o atomic_number.o dylmr2.o gth.o paw_variables.o pseudo_types.o radial_grids.o read_cpmd.o read_fhi.o read_ncpp.o read_ps.o read_psml.o read_upf_new.o read_upf_v1.o read_uspp.o spinor.o sph_ind.o sph_bes.o splinelib.o simpsn.o upf_auxtools.o upf_const.o upf_error.o upf_invmat.o upf_io.o upf_ions.o upf_kinds.o upf_params.o upf_parallel_include.o upf_spinorb.o upf_to_internal.o upf_utils.o uspp.o uspp_param.o write_upf_new.o xmltools.o ylmr2.o ylmr2_gpu.o dom.o wxml.o       
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_const.f90 -o upf_const.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c pseudo_types.f90 -o pseudo_types.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_invmat.f90 -o upf_invmat.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c paw_variables.f90 -o paw_variables.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c dylmr2.f90 -o dylmr2.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c splinelib.f90 -o splinelib.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c xmltools.f90 -o xmltools.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c spinor.f90 -o spinor.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c sph_ind.f90 -o sph_ind.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c simpsn.f90 -o simpsn.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c atomic_number.f90 -o atomic_number.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_error.f90 -o upf_error.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c radial_grids.f90 -o radial_grids.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c sph_bes.f90 -o sph_bes.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c ylmr2.f90 -o ylmr2.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c atom.f90 -o atom.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c uspp_param.f90 -o uspp_param.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c gth.f90 -o gth.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_cpmd.f90 -o read_cpmd.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_fhi.f90 -o read_fhi.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_ncpp.f90 -o read_ncpp.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_upf_v1.f90 -o read_upf_v1.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_uspp.f90 -o read_uspp.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_auxtools.f90 -o upf_auxtools.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_to_internal.f90 -o upf_to_internal.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c casino_pp.f90 -o casino_pp.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c atwfc_mod.f90 -o atwfc_mod.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c qrad_mod.f90 -o qrad_mod.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c rhoat_mod.f90 -o rhoat_mod.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c rhoc_mod.f90 -o rhoc_mod.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_spinorb.f90 -o upf_spinorb.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c init_us_0.f90 -o init_us_0.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c init_us_b0.f90 -o init_us_b0.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upf_ions.f90 -o upf_ions.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_psml.f90 -o read_psml.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_upf_new.f90 -o read_upf_new.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c write_upf_new.f90 -o write_upf_new.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c wxml.f90 -o wxml.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c uspp.f90 -o uspp.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c qvan2.f90 -o qvan2.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c dqvan2.f90 -o dqvan2.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c init_us_1.f90 -o init_us_1.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c beta_mod.f90 -o beta_mod.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c vloc_mod.f90 -o vloc_mod.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c gen_us_dj.f90 -o gen_us_dj.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c gen_us_dy.f90 -o gen_us_dy.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c init_us_2_acc.f90 -o init_us_2_acc.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c virtual_v2.f90 -o virtual_v2.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c upfconv.f90 -o upfconv.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c casino2upf.f90 -o casino2upf.o
+gfortran -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include   -c mbd_methods.F90
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I../UtilXlib -I. -c read_ps.f90 -o read_ps.o
+ar ruv libupf.a atwfc_mod.o beta_mod.o qrad_mod.o rhoat_mod.o rhoc_mod.o vloc_mod.o qvan2.o dqvan2.o gen_us_dj.o gen_us_dy.o init_us_0.o init_us_b0.o init_us_1.o init_us_2_acc.o atom.o atomic_number.o dylmr2.o gth.o paw_variables.o pseudo_types.o radial_grids.o read_cpmd.o read_fhi.o read_ncpp.o read_ps.o read_psml.o read_upf_new.o read_upf_v1.o read_uspp.o spinor.o sph_ind.o sph_bes.o splinelib.o simpsn.o upf_auxtools.o upf_const.o upf_error.o upf_invmat.o upf_io.o upf_ions.o upf_kinds.o upf_params.o upf_parallel_include.o upf_spinorb.o upf_to_internal.o upf_utils.o uspp.o uspp_param.o write_upf_new.o xmltools.o ylmr2.o ylmr2_gpu.o dom.o wxml.o
 mpif90 -g -o upfconv.x upfconv.o casino_pp.o atom.o atomic_number.o dylmr2.o gth.o paw_variables.o pseudo_types.o radial_grids.o read_cpmd.o read_fhi.o read_ncpp.o read_ps.o read_psml.o read_upf_new.o read_upf_v1.o read_uspp.o spinor.o sph_ind.o sph_bes.o splinelib.o simpsn.o upf_auxtools.o upf_const.o upf_error.o upf_invmat.o upf_io.o upf_ions.o upf_kinds.o upf_params.o upf_parallel_include.o upf_spinorb.o upf_to_internal.o upf_utils.o uspp.o uspp_param.o write_upf_new.o xmltools.o ylmr2.o ylmr2_gpu.o dom.o wxml.o -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate
 mpif90 -g -o casino2upf.x casino2upf.o casino_pp.o atom.o atomic_number.o dylmr2.o gth.o paw_variables.o pseudo_types.o radial_grids.o read_cpmd.o read_fhi.o read_ncpp.o read_ps.o read_psml.o read_upf_new.o read_upf_v1.o read_uspp.o spinor.o sph_ind.o sph_bes.o splinelib.o simpsn.o upf_auxtools.o upf_const.o upf_error.o upf_invmat.o upf_io.o upf_ions.o upf_kinds.o upf_params.o upf_parallel_include.o upf_spinorb.o upf_to_internal.o upf_utils.o uspp.o uspp_param.o write_upf_new.o xmltools.o ylmr2.o ylmr2_gpu.o dom.o wxml.o -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate
 ar: creating archive libupf.a
@@ -619,10 +659,10 @@ a - ylmr2.o
 a - ylmr2_gpu.o
 a - dom.o
 a - wxml.o
-ranlib -c libupf.a    
+ranlib -c libupf.a
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
-gfortran -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include   -c mbd.F90
+gfortran -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include   -c mbd.F90
 mpif90 -g -o virtual_v2.x virtual_v2.o atom.o atomic_number.o dylmr2.o gth.o paw_variables.o pseudo_types.o radial_grids.o read_cpmd.o read_fhi.o read_ncpp.o read_ps.o read_psml.o read_upf_new.o read_upf_v1.o read_uspp.o spinor.o sph_ind.o sph_bes.o splinelib.o simpsn.o upf_auxtools.o upf_const.o upf_error.o upf_invmat.o upf_io.o upf_ions.o upf_kinds.o upf_params.o upf_parallel_include.o upf_spinorb.o upf_to_internal.o upf_utils.o uspp.o uspp_param.o write_upf_new.o xmltools.o ylmr2.o ylmr2_gpu.o dom.o wxml.o -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
 ar -r libmbd.a mbd.o mbd_constants.o mbd_coulomb.o mbd_damping.o mbd_defaults.o mbd_density.o mbd_dipole.o mbd_formulas.o mbd_geom.o mbd_gradients.o mbd_hamiltonian.o mbd_lapack.o mbd_linalg.o mbd_matrix.o mbd_methods.o mbd_rpa.o mbd_scs.o mbd_ts.o mbd_utils.o mbd_version.o mbd_vdw_param.o
@@ -682,40 +722,40 @@ if test -d PW ; then \
 ( cd src ; /Library/Developer/CommandLineTools/usr/bin/make all || exit 1 )
 if test -n "" ; then \
 	( cd ../.. ; /Library/Developer/CommandLineTools/usr/bin/make  || exit 1 ) ; fi
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../../dft-d3/ -c pwscf.f90 -o pwscf.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../../dft-d3/ -c pwscf.f90 -o pwscf.o
 mpif90 -g -o pw.x \
-	   pwscf.o  libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate     
+	   pwscf.o  libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
 ( cd ../../bin; ln -fs ../PW/src/pw.x . ; \
                ln -fs ../PW/src/pw.x dist.x ; ln -fs ../PW/src/pw.x manypw.x ; )
 ( cd tools ; /Library/Developer/CommandLineTools/usr/bin/make all || exit 1 )
 if test -n "" ; then \
 	( cd ../.. ; /Library/Developer/CommandLineTools/usr/bin/make  || exit 1 ) ; fi
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c ev.f90 -o ev.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c kpoints.f90 -o kpoints.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c pwi2xsf.f90 -o pwi2xsf.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c ibrav2cell.f90 -o ibrav2cell.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c cell2ibrav.f90 -o cell2ibrav.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c scan_ibrav.f90 -o scan_ibrav.o
-mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c rism1d.f90 -o rism1d.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c ev.f90 -o ev.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c kpoints.f90 -o kpoints.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c pwi2xsf.f90 -o pwi2xsf.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c ibrav2cell.f90 -o ibrav2cell.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c cell2ibrav.f90 -o cell2ibrav.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c scan_ibrav.f90 -o scan_ibrav.o
+mpif90 -O3 -g -fallow-argument-mismatch -cpp -D__FFTW -D__MPI -D__MPI_MODULE  -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -I. -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//include -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD -I~/qe_macm4_build/artifacts/q-e-qe-7.4.1//KS_Solvers  -I../src -I../../dft-d3/ -c rism1d.f90 -o rism1d.o
 mpif90 -g -o rism1d.x \
-		rism1d.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a   -L/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate     
+		rism1d.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a   -L~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
 mpif90 -g -o cell2ibrav.x \
-		cell2ibrav.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate     
+		cell2ibrav.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate
 mpif90 -g -o ibrav2cell.x \
-		ibrav2cell.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate     
+		ibrav2cell.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
 ( cd ../../bin ; ln -fs ../PW/tools/rism1d.x . )
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
 ( cd ../../bin ; ln -fs ../PW/tools/cell2ibrav.x . )
 ( cd ../../bin ; ln -fs ../PW/tools/ibrav2cell.x . )
 mpif90 -g -o scan_ibrav.x \
-		scan_ibrav.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate     
+		scan_ibrav.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate
 mpif90 -g -o pwi2xsf.x \
-		pwi2xsf.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate     
+		pwi2xsf.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate
 mpif90 -g -o kpoints.x \
-		kpoints.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate     
+		kpoints.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
@@ -723,7 +763,7 @@ ld: warning: ignoring duplicate libraries: '-lvecLibFort'
 ( cd ../../bin ; ln -fs ../PW/tools/kpoints.x . )
 ( cd ../../bin ; ln -fs ../PW/tools/pwi2xsf.x . )
 mpif90 -g -o ev.x \
-		ev.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate     
+		ev.o ../src/libpw.a ../../KS_Solvers/libks_solvers.a ../../dft-d3/libdftd3qe.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//Modules/libqemod.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//upflib/libupf.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//XClib/xc_lib.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//FFTXlib/src/libqefft.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//LAXlib/libqela.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//UtilXlib/libutil.a ~/qe_macm4_build/artifacts/q-e-qe-7.4.1//MBD/libmbd.a  -L~/qe_macm4_build/artifacts/q-e-qe-7.4.1//external/devxlib/src -ldevXlib  -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate   -L/opt/homebrew/opt/veclibfort/lib -lvecLibFort -framework Accelerate
 ld: warning: ignoring duplicate libraries: '-lvecLibFort'
 ( cd ../../bin ; ln -fs ../PW/tools/ev.x . )
 
@@ -745,9 +785,14 @@ PP missing: place Si.pbe-n-rrkjus_psl.1.0.0.UPF under ./pp and re-run. See docs/
 ## Pseudopotential fetch
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  2 1477k    2 39958    0     0  23718      0  0:01:03  0:00:01  0:01:02 23713 38 1477k   38  562k    0     0   212k      0  0:00:06  0:00:02  0:00:04  212k100 1477k  100 1477k    0     0   466k      0  0:00:03  0:00:03 --:--:--  466k
 
-## Attempt B2 — Si SCF run
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  2 1477k    2 39958    0     0  23718      0  0:01:03  0:00:01  0:01:02 23713
+ 38 1477k   38  562k    0     0   212k      0  0:00:06  0:00:02  0:00:04  212k
+100 1477k  100 1477k    0     0   466k      0  0:00:03  0:00:03 --:--:--  466k
+
+## Attempt B2 - Si SCF run
     -1.6023  -1.6023   3.3622   3.3622   6.9278   6.9278  16.3274  16.3274
 
           k = 0.6667-0.3333 1.0000 (   748 PWs)   bands (ev):
@@ -823,13 +868,13 @@ PP missing: place Si.pbe-n-rrkjus_psl.1.0.0.UPF under ./pp and re-run. See docs/
      PWSCF        :      0.45s CPU      0.52s WALL
 
 
-   This run was terminated on:  15:21:36  30Oct2025            
+   This run was terminated on:  15:21:36  30Oct2025
 
 =------------------------------------------------------------------------------=
    JOB DONE.
 =------------------------------------------------------------------------------=
 
-## Attempt A2 — CMake rebuild
+## Attempt A2 - CMake rebuild
 -- Performing Test Fortran_ISYSTEM_SUPPORTED - Success
 -- Found OpenMP_Fortran: -fopenmp (found version "4.5")
 -- Found OpenMP: TRUE (found version "4.5") found components: Fortran
@@ -839,7 +884,7 @@ PP missing: place Si.pbe-n-rrkjus_psl.1.0.0.UPF under ./pp and re-run. See docs/
 -- MPI settings used by CTest
      MPIEXEC_EXECUTABLE : /opt/homebrew/bin/mpiexec
      MPIEXEC_NUMPROC_FLAG : -n
-     MPIEXEC_PREFLAGS : 
+     MPIEXEC_PREFLAGS :
    Tests run as : /opt/homebrew/bin/mpiexec -n <NUM_PROCS>  <EXECUTABLE>
 -- Found Git: /opt/homebrew/bin/git (found suitable version "2.50.1", minimum required is "2.13")
 -- Source files are not cloned from a git repository.
@@ -849,14 +894,14 @@ PP missing: place Si.pbe-n-rrkjus_psl.1.0.0.UPF under ./pp and re-run. See docs/
 -- Looking for Fortran zhpev
 -- Looking for Fortran zhpev - found
 -- Installing Wannier90 via submodule
--- Previous clone found at /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/external/wannier90.
+-- Previous clone found at ~/qe_macm4_build/artifacts/q-e-qe-7.4.1/external/wannier90.
 -- Installing MBD via submodule
--- Previous clone found at /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/external/mbd.
+-- Previous clone found at ~/qe_macm4_build/artifacts/q-e-qe-7.4.1/external/mbd.
 -- Found Git: /opt/homebrew/bin/git (found version "2.50.1")
 -- Setting version tag to  from Git
 -- Installing DeviceXlib via submodule
--- Previous clone found at /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/external/devxlib.
--- Could NOT find VendorFFTW (missing: VendorFFTW_LIBRARIES VendorFFTW_INCLUDE_DIRS VendorFFTW_ID) 
+-- Previous clone found at ~/qe_macm4_build/artifacts/q-e-qe-7.4.1/external/devxlib.
+-- Could NOT find VendorFFTW (missing: VendorFFTW_LIBRARIES VendorFFTW_INCLUDE_DIRS VendorFFTW_ID)
 -- Found PkgConfig: /opt/homebrew/bin/pkg-config (found version "2.5.1")
 -- Found FFTW3: /opt/homebrew/lib/libfftw3.dylib;/opt/homebrew/lib/libfftw3_omp.dylib
 -- Looking for mallinfo
@@ -869,7 +914,7 @@ Only pw and cp results from ctest are reliable, we are working on making the res
 -- generating tests in cp category
 -- Configuring done (3.3s)
 -- Generating done (0.7s)
--- Build files have been written to: /Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/buildA
+-- Build files have been written to: ~/qe_macm4_build/artifacts/q-e-qe-7.4.1/buildA
 
   645 |         CALL bcast_real( msg, 2 * msglen, source, gid )
       |                         1
@@ -877,7 +922,7 @@ Only pw and cp results from ctest are reliable, we are working on making the res
   722 |         CALL bcast_real( msg, 2 * msglen, source, gid )
       |                         2
 Warning: Rank mismatch between actual argument at (1) and actual argument at (2) (rank-1 and scalar)
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/UtilXlib/mp.f90:631:25:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/UtilXlib/mp.f90:631:25:
 
   631 |         CALL bcast_real( msg, msglen, source, gid )
       |                         1
@@ -885,7 +930,7 @@ Warning: Rank mismatch between actual argument at (1) and actual argument at (2)
   722 |         CALL bcast_real( msg, 2 * msglen, source, gid )
       |                         2
 Warning: Type mismatch between actual argument at (1) and actual argument at (2) (REAL(8)/COMPLEX(8)).
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/UtilXlib/mp.f90:454:28:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/UtilXlib/mp.f90:454:28:
 
   454 |         CALL bcast_integer( msg, msglen, source, group )
       |                            1
@@ -910,37 +955,37 @@ Warning: Rank mismatch between actual argument at (1) and actual argument at (2)
 [ 14%] Built target mbd
 make[1]: *** [PW/CMakeFiles/pw.dir/rule] Error 2
 make: *** [pw] Error 2
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:367:15:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:367:15:
 
   367 |     real(DP_XML), intent(in) :: field(:,:)
       |               1
 Error: Symbol 'dp_xml' at (1) has no IMPLICIT type
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:127:45:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:127:45:
 
   127 |   subroutine xml_addattribute_r ( xf, name, value )
       |                                             1~~~~
 Error: Symbol 'value' at (1) has no IMPLICIT type
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:141:45:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:141:45:
 
   141 |   subroutine xml_addattribute_rv( xf, name, value )
       |                                             1~~~~
 Error: Symbol 'value' at (1) has no IMPLICIT type; did you mean 'cvalue'?
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:309:40:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:309:40:
 
   309 |   subroutine xml_addcharacters_r ( xf, field, fmt )
       |                                        1~~~~
 Error: Symbol 'field' at (1) has no IMPLICIT type; did you mean 'cfield'?
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:364:40:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:364:40:
 
   364 |   subroutine xml_addcharacters_rm( xf, field, fmt )
       |                                        1~~~~
 Error: Symbol 'field' at (1) has no IMPLICIT type
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:334:40:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:334:40:
 
   334 |   subroutine xml_addcharacters_rv( xf, field, fmt )
       |                                        1~~~~
 Error: Symbol 'field' at (1) has no IMPLICIT type; did you mean 'cfield'?
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:127:3:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:127:3:
 
   127 |   subroutine xml_addattribute_r ( xf, name, value )
       |   1~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -948,7 +993,7 @@ Error: Symbol 'field' at (1) has no IMPLICIT type; did you mean 'cfield'?
   141 |   subroutine xml_addattribute_rv( xf, name, value )
       |   2~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Error: Ambiguous interfaces in generic interface 'xml_addattribute' for 'xml_addattribute_r' at (1) and 'xml_addattribute_rv' at (2)
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:334:3:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:334:3:
 
   334 |   subroutine xml_addcharacters_rv( xf, field, fmt )
       |   1~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -956,12 +1001,12 @@ Error: Ambiguous interfaces in generic interface 'xml_addattribute' for 'xml_add
   364 |   subroutine xml_addcharacters_rm( xf, field, fmt )
       |   2~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Error: Ambiguous interfaces in generic interface 'xml_addcharacters' for 'xml_addcharacters_rv' at (1) and 'xml_addcharacters_rm' at (2)
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:334:40:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:334:40:
 
   334 |   subroutine xml_addcharacters_rv( xf, field, fmt )
       |                                        1~~~~
 Error: Symbol 'field' at (1) has no IMPLICIT type; did you mean 'cfield'?
-/Users/pollob/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:127:45:
+~/qe_macm4_build/artifacts/q-e-qe-7.4.1/upflib/wxml.f90:127:45:
 
   127 |   subroutine xml_addattribute_r ( xf, name, value )
       |                                             1~~~~
@@ -1007,17 +1052,17 @@ make: *** [pw] Error 2
      PWSCF        :      5.18s CPU      5.56s WALL
 
 
-   This run was terminated on:  15: 7:56  31Oct2025            
+   This run was terminated on:  15: 7:56  31Oct2025
 
 =------------------------------------------------------------------------------=
    JOB DONE.
 =------------------------------------------------------------------------------=
 ...
-     e(  2 -  2) =     -0.70585  eV     1   --> A_1  L_1       
-     e(  3 -  4) =      5.02288  eV     2   --> E    L_3       
-     e(  5 -  5) =      7.76355  eV     1   --> A_1  L_1       
-     e(  6 -  7) =      9.56300  eV     2   --> E    L_3       
-     e(  8 -  8) =     13.96210  eV     1   --> A_1  L_1       
+     e(  2 -  2) =     -0.70585  eV     1   --> A_1  L_1
+     e(  3 -  4) =      5.02288  eV     2   --> E    L_3
+     e(  5 -  5) =      7.76355  eV     1   --> A_1  L_1
+     e(  6 -  7) =      9.56300  eV     2   --> E    L_3
+     e(  8 -  8) =     13.96210  eV     1   --> A_1  L_1
 
  **************************************************************************
 
@@ -1027,12 +1072,12 @@ make: *** [pw] Error 2
 
      Band symmetry, C_3v (3m)   point group:
 
-     e(  1 -  1) =     -3.42478  eV     1   --> A_1  L_1       
-     e(  2 -  2) =     -0.74394  eV     1   --> A_1  L_1       
-     e(  3 -  4) =      5.01951  eV     2   --> E    L_3       
-     e(  5 -  5) =      7.75968  eV     1   --> A_1  L_1       
-     e(  6 -  7) =      9.55909  eV     2   --> E    L_3       
-     e(  8 -  8) =     13.95610  eV     1   --> A_1  L_1       
+     e(  1 -  1) =     -3.42478  eV     1   --> A_1  L_1
+     e(  2 -  2) =     -0.74394  eV     1   --> A_1  L_1
+     e(  3 -  4) =      5.01951  eV     2   --> E    L_3
+     e(  5 -  5) =      7.75968  eV     1   --> A_1  L_1
+     e(  6 -  7) =      9.55909  eV     2   --> E    L_3
+     e(  8 -  8) =     13.95610  eV     1   --> A_1  L_1
 
  **************************************************************************
 
@@ -1040,7 +1085,7 @@ make: *** [pw] Error 2
 
                     xk=(  -0.50000,   0.50000,   0.50000  )
 
-     zone border point and non-symmorphic group 
+     zone border point and non-symmorphic group
      symmetry decomposition not available
 
  **************************************************************************
@@ -1048,7 +1093,7 @@ make: *** [pw] Error 2
      BANDS        :      1.82s CPU      2.03s WALL
 
 
-   This run was terminated on:  15: 8:50  31Oct2025            
+   This run was terminated on:  15: 8:50  31Oct2025
 
 =------------------------------------------------------------------------------=
    JOB DONE.
@@ -1093,7 +1138,7 @@ Generated plot: analysis/Si/plots/si_band_structure.png
      PWSCF        :      4.82s CPU      5.10s WALL
 
 
-   This run was terminated on:  19: 5:35  31Oct2025            
+   This run was terminated on:  19: 5:35  31Oct2025
 
 =------------------------------------------------------------------------------=
    JOB DONE.
@@ -1134,7 +1179,7 @@ Generated plot: analysis/Si/plots/si_band_structure.png
      DOS          :      0.14s CPU      0.14s WALL
 
 
-   This run was terminated on:  19: 6: 9  31Oct2025            
+   This run was terminated on:  19: 6: 9  31Oct2025
 
 =------------------------------------------------------------------------------=
    JOB DONE.
@@ -1144,41 +1189,41 @@ Plots: analysis/Si/plots/si_total_dos.png
 ## Si PDOS workflow
 ```
     |psi|^2 = 0.364
-==== e(  11) =    19.26634 eV ==== 
+==== e(  11) =    19.26634 eV ====
      psi = 0.032*[#   1]+0.032*[#   5]+0.012*[#   2]+0.012*[#   3]+0.012*[#   4]
           +0.012*[#   6]+0.012*[#   7]+0.012*[#   8]
     |psi|^2 = 0.134
-==== e(  12) =    19.26634 eV ==== 
+==== e(  12) =    19.26634 eV ====
      psi = 0.032*[#   1]+0.032*[#   5]+0.012*[#   2]+0.012*[#   3]+0.012*[#   4]
           +0.012*[#   6]+0.012*[#   7]+0.012*[#   8]
     |psi|^2 = 0.134
-==== e(  13) =    22.67247 eV ==== 
+==== e(  13) =    22.67247 eV ====
      psi = 0.002*[#   2]+0.002*[#   3]+0.002*[#   4]+0.002*[#   6]+0.002*[#   7]
           +0.002*[#   8]
     |psi|^2 = 0.011
-==== e(  14) =    22.67247 eV ==== 
+==== e(  14) =    22.67247 eV ====
      psi = 0.002*[#   2]+0.002*[#   3]+0.002*[#   4]+0.002*[#   6]+0.002*[#   7]
           +0.002*[#   8]
     |psi|^2 = 0.011
-==== e(  15) =    24.82663 eV ==== 
+==== e(  15) =    24.82663 eV ====
 
     |psi|^2 = 0.005
-==== e(  16) =    24.82663 eV ==== 
+==== e(  16) =    24.82663 eV ====
 
     |psi|^2 = 0.005
 
-Lowdin Charges: 
+Lowdin Charges:
 
-     Atom #   1: total charge =   3.9638, s =  1.1614, 
-     Atom #   1: total charge =   3.9638, p =  2.8024, pz=  0.9341, px=  0.9341, py=  0.9341, 
-     Atom #   2: total charge =   3.9638, s =  1.1614, 
-     Atom #   2: total charge =   3.9638, p =  2.8024, pz=  0.9341, px=  0.9341, py=  0.9341, 
+     Atom #   1: total charge =   3.9638, s =  1.1614,
+     Atom #   1: total charge =   3.9638, p =  2.8024, pz=  0.9341, px=  0.9341, py=  0.9341,
+     Atom #   2: total charge =   3.9638, s =  1.1614,
+     Atom #   2: total charge =   3.9638, p =  2.8024, pz=  0.9341, px=  0.9341, py=  0.9341,
      Spilling Parameter:   0.0091
 
      PROJWFC      :      0.19s CPU      0.28s WALL
 
 
-   This run was terminated on:  19:32:26  31Oct2025            
+   This run was terminated on:  19:32:26  31Oct2025
 
 =------------------------------------------------------------------------------=
    JOB DONE.

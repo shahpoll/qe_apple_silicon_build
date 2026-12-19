@@ -1,21 +1,20 @@
 # Documentation
 
-## Start here
+## Installation and use
 
-| Guide | Use it for |
+| Goal | Guide |
 |---|---|
-| [Project overview](../README.md) | What the project does and the three-step quick start |
-| [Installation](INSTALL.md) | Existing tools, curl setup, paths, checksums, and updates |
-| [Example workflows](Workflow_Basics.md) | Fresh silicon data and manual/PWTK comparison |
-| [Validation status](VALIDATION.md) | Tested scope, dated evidence, and known failures |
-| [Troubleshooting](Troubleshooting.md) | Typed failures and practical next steps |
-| [Commands](Command_Reference.md) | CLI options and explicit activation/rollback |
-| [Pseudopotentials](PP.md) | Reference identity and convergence |
+| Install QE 7.5 with curl | [First install](../README.md#first-install) |
+| Find a library, check tools or resume | [Installation guide](INSTALL.md) |
+| Calculate silicon bands, spectra and phonons | [Workflow guide](Workflow_Basics.md) |
+| Check a run or select a build | [Command reference](Command_Reference.md) |
+| Diagnose an error | [Troubleshooting](Troubleshooting.md) |
+| Check the silicon pseudopotential | [Pseudopotentials](PP.md) |
 
-## For contributors and maintainers
+## Numerical evidence
 
-See [contributing](../CONTRIBUTING.md), the [release checklist](Release_Checklist.md), and the [changelog](../CHANGELOG.md).
+The [illustrated silicon study](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/validation/README.md) includes the bands, convergence scans, finite differences, workflow comparisons and a Python replay. Consult [validation status](VALIDATION.md) for the tested scope, failed cases and limits on other machines.
 
-The [October device record](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/docs/implementation-status-2026-10-15.md), [September audit](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/docs/audit/2026-09-30/AUDIT_AND_PLAN.md), and [implementation plan](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/docs/implementation-plan/START_HERE.md) preserve the audit trail. They contain historical commands and maintainer-local evidence paths; use the guides above for current installation instructions.
+## Maintaining the project
 
-[Archived guides](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/docs/archive/README.md) and the [wiki mirror](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/docs/wiki/README.md) are retained for context. Publishing this repository does not automatically synchronize the separate GitHub wiki.
+[Contributing](../CONTRIBUTING.md) · [Release checklist](Release_Checklist.md) · [Changelog](../CHANGELOG.md) · [Technical archive](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/docs/archive/README.md)
