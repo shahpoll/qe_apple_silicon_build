@@ -1,17 +1,52 @@
 # Troubleshooting
 
-For setup problems, run `qe-apple-silicon-build doctor --blas-library /path/to/libopenblas.dylib` and follow the [installation guide](INSTALL.md). If the shell cannot find the command, add `~/.local/bin` to PATH.
+## Check which manager runs
 
-Inspect the new run's `VALIDATION_REPORT.md`, `summary.json`, failing case `failure.json`, input and raw stdout/stderr. Preserve the attempt and choose a new output directory for a correction.
+Run `type -a qe-apple-silicon-build` to list matches. A curl installation in `~/.local/bin` can shadow Homebrew. Choose **one** path in this terminal.
 
-- `PREREQUISITE_MISSING` / `BLAS_PATH_REQUIRED`: provide the existing native compiler/MPI tools and an explicit OpenBLAS dylib. The installer does not install or update a package manager.
-- `OUTPUT_EXISTS` / `OUTPUT_PROTECTED`: select a new external run directory. Do not delete another run to satisfy the check.
-- MPI socket/binding error: inspect launcher evidence and host permissions. The default is `--bind-to none`. A serial diagnostic cannot replace required MPI proof.
-- `PSEUDOPOTENTIAL_IDENTITY`: recover the exact authenticated reference UPF. A current file with the same name may have different contents. Do not loosen the identity check.
-- `FLOATING_POINT_EXCEPTION`: preserve the flag and diagnose that layout/build. Current core postprocessing uses one managed MPI rank; two-rank BANDS remains unqualified on this device.
-- `OPTIMIZATION_NOT_CONVERGED`: electronic completion alone does not establish ionic/cell convergence. The supported parser requires explicit BFGS or damped-minimization convergence.
-- Missing DOS/PDOS parent or coverage: run the canonical workflow. It processes bands first, then uniform NSCF with the required 36 bands before DOS/PDOS.
-- `DEPENDENCY_DRIFT` / `PLATFORM_DRIFT`: requalify after the external library/OS change. Pointer rollback does not roll back shared tools or macOS.
-- `QUALIFICATION_SCOPE`: core and seed reports cannot authorize a comprehensive workstation activation. Missing mandatory cases and review stay blocked.
+For the [Homebrew preview](INSTALL.md#homebrew-preview) from the [external tap](https://github.com/shahpoll/homebrew-qe), use the stable formula path.
 
-SCF and DOS Fermi values use different sampling here and have separate fixed regression references. Their difference is not evidence that arbitrary grids or normalization are interchangeable. See [device status](VALIDATION.md) for unresolved backend, reference and scientific limits.
+```sh
+manager="$(brew --prefix)/opt/qe-apple-silicon-build/bin/qe-apple-silicon-build"
+```
+
+For the [curl installation](INSTALL.md#curl-manager), use the default path or your custom location.
+
+```sh
+manager="$HOME/.local/bin/qe-apple-silicon-build"
+```
+
+Run `"$manager" install --help` to check that the command reaches its scripts, then `"$manager" doctor`. If `pw.x` points elsewhere, [select QE in this terminal](INSTALL.md#select-qe-in-a-new-terminal).
+
+## Check tools and libraries
+
+The Homebrew wrapper puts its Open MPI, GCC and CMake tools first. Existing `QE_PYTHON`, `QE_BLAS_LIBRARY` and `FFTW3_PATH` settings override its defaults. To try the formula defaults without changing your shell settings, run `(unset QE_PYTHON QE_BLAS_LIBRARY FFTW3_PATH; "$manager" doctor)` with the Homebrew manager selected.
+
+| Symptom | Check |
+|---|---|
+| `PREREQUISITE_MISSING` | Verify the [native tools](INSTALL.md#curl-with-existing-tools). Use one Open MPI installation for `mpicc`, `mpif90` and `mpirun`. |
+| `BLAS_PATH_REQUIRED` | Set `QE_BLAS_LIBRARY` to the absolute path of the native `libopenblas.dylib` file. |
+| CMake cannot find FFTW3 | Set `FFTW3_PATH` to a prefix containing `include/fftw3.h` and `lib/libfftw3.dylib`. RC1’s `doctor` skips FFTW. |
+
+## Diagnose a failed run
+
+Use `"$manager" status RUN_DIRECTORY` on the build. If it reached qualification, check its nested `qualification/` separately. Preserve `VALIDATION_REPORT.md`, `summary.json`, the failing case's `failure.json`, inputs and raw stdout and stderr.
+
+| Symptom | Next step |
+|---|---|
+| `PATH_SELECTION` or `PATH_CONFLICT` | Check that the chosen `bin` contains `pw.x`. Run `unset QE_BIN_PATH QE_PW_BIN` before a new build or an explicit `--qe-bin`. |
+| `OUTPUT_EXISTS` or `OUTPUT_PROTECTED` | Choose a fresh directory outside the package. Keep earlier attempts intact. |
+| MPI socket or binding error | Inspect launcher logs and host permissions. The default is `--bind-to none`. A serial diagnostic leaves MPI unverified. |
+| `DEPENDENCY_DRIFT` or `PLATFORM_DRIFT` | Rebuild and qualify after library or OS changes. Rollback cannot restore shared libraries or macOS. |
+| `QUALIFICATION_SCOPE` | Use `--profile core --activate` for core activation. Workstation releases require full coverage and independent review beyond seed or core reports. |
+
+## Check the scientific result
+
+| Symptom | Next step |
+|---|---|
+| `PSEUDOPOTENTIAL_IDENTITY` | Recover the exact authenticated reference UPF. Verify its checksum even if the filename matches. |
+| `FLOATING_POINT_EXCEPTION` | Preserve the flag and investigate that build and rank layout. Core postprocessing uses one MPI rank. Two-rank BANDS remains unqualified on the tested Mac. |
+| `OPTIMIZATION_NOT_CONVERGED` | Verify explicit BFGS or damped-minimization convergence of the ions or cell in addition to electronic convergence. |
+| Missing DOS or PDOS data | Follow the [silicon workflow](Workflow_Basics.md). Run bands first, then uniform NSCF with 36 bands before DOS and PDOS. |
+
+SCF and DOS use different sampling and separate Fermi-energy references. Keep the specified grids and normalization. See [validation limits](VALIDATION.md) for unresolved backend and reference issues.

@@ -4,7 +4,9 @@
 
 | Goal | Guide |
 |---|---|
-| Install QE 7.5 with curl | [First install](../README.md#first-install) |
+| Install QE 7.5 and its build tools | [Option A. Homebrew preview](../README.md#option-a-homebrew-preview) |
+| Install QE 7.5 with existing tools | [Option B. curl](../README.md#option-b-curl) |
+| Check the formula, aliases and test coverage | [Homebrew tap](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/docs/Homebrew_Tap.md) |
 | Find a library, check tools or resume | [Installation guide](INSTALL.md) |
 | Calculate silicon bands, spectra and phonons | [Workflow guide](Workflow_Basics.md) |
 | Check a run or select a build | [Command reference](Command_Reference.md) |

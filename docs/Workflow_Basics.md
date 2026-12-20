@@ -6,10 +6,26 @@ The commands below run **new electronic-structure calculations** on your Mac. Th
 
 ## 1. Select the suite and start a fresh run
 
-Use the same terminal throughout. If you selected a particular `QE_PYTHON` during installation, restore it first. For a custom installation, replace the manager and suite paths with the ones you chose.
+Use **only the block that matches your installation**. It tells Terminal where to find the manager and the plotting scripts. The silicon calculation is the same for either option. Keep this window open for the remaining steps.
+
+**Option A. Installed with Homebrew**
+
+```sh
+prefix="$(brew --prefix)/opt/qe-apple-silicon-build"
+manager="$prefix/bin/qe-apple-silicon-build"
+plots="$prefix/libexec/cases/common/scripts"
+```
+
+**Option B. Installed with curl**
 
 ```sh
 manager="$HOME/.local/bin/qe-apple-silicon-build"
+plots="$HOME/.local/share/qe-manager/current/cases/common/scripts"
+```
+
+**Continue here after either option.** Restore any custom `QE_PYTHON` setting you used. If you installed QE in a different location, adjust `suite` below. Confirm that `"$manager" help` lists `smoke` and `workflow`, then prepare a new run directory.
+
+```sh
 unset QE_PW_BIN QE_BIN_PATH
 suite="$HOME/.local/share/qe/current/bin"
 runs=$(mktemp -d "$HOME/qe-silicon.XXXXXXXX")
@@ -47,13 +63,13 @@ The band path samples selected directions. The density of states counts states a
 
 ### Plot your completed run
 
-The optional plotting scripts read the verified dataset under `manual/data/` and write images under `manual/plots/`. Use a Python environment with NumPy and Matplotlib. These commands assume the default RC1 manager location.
+The optional plotting scripts read the verified dataset under `manual/data/` and write images under `manual/plots/`. The commands use the `plots` path from step 1. Choose a Python interpreter with NumPy and Matplotlib. Set `PLOT_PYTHON` if that interpreter differs from `python3`. Both installation methods can run the numerical checks without these packages.
 
 ```sh
-plots="$HOME/.local/share/qe-manager/current/cases/common/scripts"
-"${QE_PYTHON:-python3}" "$plots/plot_si_bands.py" --base "$runs/manual"
-"${QE_PYTHON:-python3}" "$plots/plot_si_dos.py" --base "$runs/manual"
-"${QE_PYTHON:-python3}" "$plots/plot_si_pdos.py" --base "$runs/manual"
+plot_python="${PLOT_PYTHON:-python3}"
+"$plot_python" "$plots/plot_si_bands.py" --base "$runs/manual"
+"$plot_python" "$plots/plot_si_dos.py" --base "$runs/manual"
+"$plot_python" "$plots/plot_si_pdos.py" --base "$runs/manual"
 ```
 
 Always pass the completed run directory as `--base`. Check plot titles for directory names before sharing. For the separate, archived convergence and force results, use the [validation examples](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/validation/README.md).

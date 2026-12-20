@@ -1,14 +1,41 @@
 # Quantum ESPRESSO 7.5 on Apple Silicon
 
-The [RC1 manager](https://github.com/shahpoll/qe_apple_silicon_build/releases/tag/v2.0.0-rc.1) builds Quantum ESPRESSO from source and tests the new suite on silicon before activating it.
+Install Quantum ESPRESSO (QE) on your Mac and check the installation with a small calculation on crystalline silicon.
 
-[Install](#first-install) · [Resume](docs/INSTALL.md#resume-with-the-installed-manager) · [Silicon results](#silicon-results) · [Validation limits](docs/VALIDATION.md)
+[First install](#first-install) · [Resume an installation](docs/INSTALL.md#resume-with-the-installed-manager) · [Silicon results](#silicon-results) · [Validation limits](docs/VALIDATION.md)
 
 ## First install
 
-**Paste this block into Terminal** on a Mac with the [native tools](docs/INSTALL.md#prerequisites) and 8 GiB free. It verifies the download, builds QE and runs a final two-rank test. No Homebrew command is needed.
+**Choose one option.** Homebrew and curl both install QE 7.5 from the same source and run the same silicon test. The difference is who sets up the tools needed to build QE.
 
-You need Python 3.12+, Apple developer tools, curl, Git, CMake, GNU Fortran, MPI and OpenBLAS. If your library is outside the default path below, [set `QE_BLAS_LIBRARY` first](docs/INSTALL.md#find-your-openblas-library).
+- **[Option A. Homebrew preview](#option-a-homebrew-preview)** lets Homebrew install the tools for you. Start here if you’re setting up your Mac for the first time.
+- **[Option B. curl](#option-b-curl)** uses the tools you already have. Choose this if you or your lab have set up the compilers and numerical libraries.
+
+[Check your Mac](docs/INSTALL.md#prerequisites) for Apple’s Command Line Tools and at least 8 GiB of free space for the build. Connect to the internet, open **Terminal**, paste the entire block for your option and press Return.
+
+### Option A. Homebrew preview
+
+[Install Homebrew](https://brew.sh/) if you don’t have it yet. If other projects rely on Homebrew, [preview any upgrades](docs/INSTALL.md#homebrew-preview) first.
+
+The [Homebrew package](https://github.com/shahpoll/homebrew-qe) [passed the silicon test](https://github.com/shahpoll/qe_apple_silicon_build/blob/main/docs/Homebrew_Tap.md#what-we-tested) on an M4 Mac mini with an existing QE build. A fresh build with the latest Homebrew packages still needs verification.
+
+```sh
+(
+  set -e
+  brew install shahpoll/qe/qe-apple-silicon-build
+  unset QE_BIN_PATH QE_PW_BIN
+  manager="$(brew --prefix)/opt/qe-apple-silicon-build/bin/qe-apple-silicon-build"
+  "$manager" doctor
+  "$manager" install --profile core --jobs 2 --activate
+  "$manager" smoke --qe-bin "$HOME/.local/share/qe/current/bin" --ranks 2
+)
+```
+
+**Finished with Option A?** [Check the result](#check-the-result). Skip Option B.
+
+### Option B. curl
+
+The `curl` command downloads the [installer](https://github.com/shahpoll/qe_apple_silicon_build/releases/tag/v2.0.0-rc.1). You can use this option without Homebrew. [Check your existing tools](docs/INSTALL.md#curl-with-existing-tools) and [locate OpenBLAS](docs/INSTALL.md#find-your-openblas-library) before you start.
 
 ```sh
 (
@@ -29,9 +56,13 @@ You need Python 3.12+, Apple developer tools, curl, Git, CMake, GNU Fortran, MPI
 )
 ```
 
-**On success**, the smoke test prints `PASS` and a results directory. The selected executable is `~/.local/share/qe/current/bin/pw.x`. [Run a silicon example](docs/Workflow_Basics.md) or [add QE to your shell](docs/INSTALL.md#select-qe-in-a-new-terminal).
+### Check the result
 
-**If you already installed the manager**, [resume here](docs/INSTALL.md#resume-with-the-installed-manager). A failed build check leaves the candidate inactive. See [troubleshooting](docs/Troubleshooting.md) for missing tools and failed checks.
+After either option, look for `PASS` and a results folder at the end of the Terminal output. The test runs `pw.x`, the QE program used to calculate the electronic structure of silicon. Both methods select `~/.local/share/qe/current/bin/pw.x`.
+
+[Calculate silicon bands and phonons](docs/Workflow_Basics.md) · [Use QE in a new terminal](docs/INSTALL.md#select-qe-in-a-new-terminal)
+
+If the installation stops, [check the error](docs/Troubleshooting.md) and [resume with the same option](docs/INSTALL.md#resume-with-the-installed-manager).
 
 ## Silicon results
 
